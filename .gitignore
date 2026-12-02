@@ -1,0 +1,13 @@
+.venv/
+.uv-cache/
+.uv-python/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.db
+.env
+dist/
+*.egg-info/
+.docker-local/
+.test-tmp/
