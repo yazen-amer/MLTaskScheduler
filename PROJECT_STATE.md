@@ -4,7 +4,9 @@
 
 Phase 1 implementation and verification are complete. **STOP: Phase 2 requires explicit user
 approval.** The initial workspace was empty and was not a Git repository. A local `main` repository
-has been initialized. No GitHub remote was created and nothing was published.
+has been initialized. At the user's subsequent request, the private GitHub repository
+https://github.com/yazen-amer/MLTaskScheduler was created and Phase 1 was pushed to `main`.
+`origin` points to that repository and local `main` tracks `origin/main`.
 
 Read `README.md`, `docs/architecture.md`, `docs/decisions.md`, and `docs/plan.md` before changing
 architecture. The phase lesson is `docs/lessons/phase-1.md`, with separate answers beside it.
