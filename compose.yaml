@@ -30,6 +30,7 @@ services:
       target: runtime
     environment:
       MLS_DATABASE_URL: postgresql+psycopg://scheduler:scheduler@postgres:5432/scheduler
+      MLS_CLUSTER_TOKEN: ${MLS_CLUSTER_TOKEN:-local-development-cluster-token}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -49,6 +50,35 @@ services:
       TEST_DATABASE_URL: postgresql+psycopg://scheduler:scheduler@postgres:5432/scheduler
     depends_on:
       postgres:
+        condition: service_healthy
+  scheduler:
+    profiles: ["execution"]
+    build:
+      context: .
+      target: runtime
+    command: ["python", "-m", "mlscheduler.scheduler"]
+    environment:
+      MLS_API_URL: http://api:8000
+      MLS_CLUSTER_TOKEN: ${MLS_CLUSTER_TOKEN:-local-development-cluster-token}
+    depends_on:
+      api:
+        condition: service_healthy
+  worker:
+    profiles: ["execution"]
+    build:
+      context: .
+      target: worker
+    environment:
+      MLS_API_URL: http://api:8000
+      MLS_CLUSTER_TOKEN: ${MLS_CLUSTER_TOKEN:-local-development-cluster-token}
+      MLS_WORKER_CPU: "2"
+      MLS_WORKER_MEMORY_MB: "1024"
+      MLS_WORKER_CONCURRENCY: "2"
+    cpus: 2
+    mem_limit: 2g
+    stop_grace_period: 90s
+    depends_on:
+      api:
         condition: service_healthy
 volumes:
   postgres_data:

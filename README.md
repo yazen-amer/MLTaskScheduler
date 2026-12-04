@@ -1,37 +1,56 @@
 # Distributed ML Workload Scheduler
 
 An incremental systems project: a durable control plane for resource-aware ML execution.
-**Phase 1 is implemented. Distributed execution and scheduling are planned, not yet available.**
-Jobs submitted today remain queued until cancelled. No benchmark or performance claims exist yet.
+**Phases 1 and 2 are implemented:** persistent job APIs and genuine distributed CPU PyTorch execution.
+A separate scheduler places work; independent worker containers run inference and lightweight training.
+Scheduling policy comparisons and failure recovery remain future phases. No performance claims exist yet.
 
 ## Run locally
 
 Requires Docker Desktop with Linux containers and Docker Compose v2:
 
 ```powershell
-docker compose up --build -d --wait
-Invoke-RestMethod http://localhost:8000/health/ready
+docker compose --profile execution up --build -d --scale worker=2 --wait
+Invoke-RestMethod http://127.0.0.1:8000/health/ready
 ```
 
 PostgreSQL starts first, a one-shot Alembic container applies migrations, then the API starts.
 The database maps host port 55432 to container port 5432 to avoid typical local PostgreSQL conflicts.
 Open [Swagger UI](http://localhost:8000/docs) to inspect the generated API contract.
 Ports bind to loopback. Database credentials in Compose are for local development only.
+The first worker build downloads a roughly 187 MiB CPU-only PyTorch wheel. Allow at least 5 GiB
+for Docker's VM and images; two workers each have a 2 GiB container memory limit and two CPU slots.
 
 ```powershell
 $body = '{"kind":"inference","parameters":{"batch_size":32,"iterations":10},"resources":{"cpu":1,"memory_mb":512,"gpu":0},"priority":10}'
 $job = Invoke-RestMethod http://localhost:8000/v1/jobs -Method Post -ContentType application/json -Body $body
 Invoke-RestMethod "http://localhost:8000/v1/jobs/$($job.id)"
-Invoke-RestMethod "http://localhost:8000/v1/jobs/$($job.id)/cancel" -Method Post
+Invoke-RestMethod http://127.0.0.1:8000/v1/workers
 ```
+
+Poll the job URL until `succeeded` or `failed`; successful jobs contain a result with worker hostname,
+child PID, CPU device, PyTorch version, and checksum or training losses. To submit training, use
+`{"kind":"training","parameters":{"samples":256,"epochs":20,"seed":3}}`.
+Cancellation (`POST /v1/jobs/{id}/cancel`) works only while queued; assigned/running jobs return 409.
+
+Verify distributed execution, within-worker concurrency, and reservation release:
+
+```powershell
+python scripts/e2e.py
+docker compose logs --tail 30 scheduler worker
+```
+
+The E2E check submits eight genuine ML jobs and saves raw evidence under `.test-tmp-e2e/`.
+It checks overlapping child execution intervals both across workers and within one worker;
+this is a functional concurrency check, not a scheduler speedup benchmark.
 
 `docker compose down` stops services and preserves the named database volume. Avoid `down -v`
 unless you intend to delete the stored jobs. The Docker image runs the API as a non-root user.
 
 ## Develop and test
 
-Python 3.12 is the container target; the package currently permits 3.12–3.14. PyTorch compatibility
-will be evaluated when workers are introduced. Install [uv](https://docs.astral.sh/uv/), then:
+Python 3.12 is the tested container target. The API permits 3.12–3.14; this project's worker extra
+installs PyTorch on 3.12/3.13 only. Prefer Docker for all ML tests. Install [uv](https://docs.astral.sh/uv/), then:
 
 ```powershell
 $env:UV_CACHE_DIR = Join-Path $PWD '.uv-cache'
@@ -68,8 +87,15 @@ docker compose --profile test run --build --rm test
 
 Run a real HTTP lifecycle check with `uv run python scripts/smoke.py`. Its printed job ID can be
 checked after restarting the API using `uv run python scripts/smoke.py --verify-job <UUID>`.
+That Phase 1 check expects the scheduler to be stopped so queued cancellation cannot race dispatch.
+Host ML tests require `uv sync --python 3.12 --extra worker` and a matching Python installation;
+they explicitly skip without torch. The container test target runs them with the CPU worker extra.
 
-Configuration comes from `MLS_DATABASE_URL`; `.env` is not auto-loaded. Schema changes belong in
+Configuration uses `MLS_DATABASE_URL`, `MLS_API_URL`, `MLS_CLUSTER_TOKEN` and worker settings described
+in [execution contracts](docs/execution.md). Internal endpoints require a shared development token.
+Export `MLS_CLUSTER_TOKEN` before launching Compose to override its known local default on all three
+components. Python does not auto-load `.env`; Compose's own variable interpolation does.
+Schema changes belong in
 new migrations, never runtime `create_all`. Dependencies are locked in `uv.lock`; container base
 images use version tags, not immutable digests, so complete bit-for-bit reproducibility is not claimed.
 
@@ -79,34 +105,43 @@ images use version tags, not immutable digests, so complete bit-for-bit reproduc
 flowchart LR
     Client --> API[FastAPI control plane: implemented]
     API --> DB[(PostgreSQL: implemented)]
-    Scheduler[Scheduler process: planned] -. claim and reserve .-> DB
-    WorkerA[Worker process A: planned] -. pull assignment and report .-> API
-    WorkerB[Worker process B: planned] -. pull assignment and report .-> API
+    Scheduler[Scheduler process] -->|dispatch tick| API
+    WorkerA[Worker parent A] -->|claim and report| API
+    WorkerB[Worker parent B] -->|claim and report| API
+    WorkerA --> ChildA[Spawned CPU PyTorch children]
+    WorkerB --> ChildB[Spawned CPU PyTorch children]
 ```
 
-PostgreSQL owns job state. A later scheduler will place jobs; independent workers will pull their
-assignments through internal API endpoints. PyTorch work runs outside the API process. No existing
-scheduling framework will implement placement.
+PostgreSQL owns state. The scheduler's dispatch tick asks the API to assign jobs and reserve worker
+capacity in one transaction. Worker parents pull their assignments and run PyTorch in spawned child
+processes. API and scheduler images contain no PyTorch. The scheduling implementation is original.
 
 | Capability | Status |
 |---|---|
 | Validated submit, read, paginated list, queued cancellation | Implemented |
 | Durable jobs, explicit migrations, local Compose | Implemented |
 | Atomic queued cancellation and ORM version checks | Implemented; not a complete worker fencing protocol |
-| Worker execution, resource reservations, three strategies | Phases 2–3 |
+| Independent CPU workers, reservations, real inference/training | Implemented in Phase 2 |
+| FIFO/round-robin/resource-aware comparison and priorities | Phase 3; basic first-fit dispatch only today |
 | Heartbeats, leases, retries, submission idempotency | Phase 4 |
 | Benchmarks, Prometheus, CI, operational hardening | Phases 5–6 |
 | Final audit, verified resume bullets, mock interview | Phase 7 |
 
-See [architecture and API contracts](docs/architecture.md), [decision log](docs/decisions.md),
-[seven-phase plan](docs/plan.md), [Phase 1 lesson](docs/lessons/phase-1.md),
+See [current execution contracts](docs/execution.md), [Phase 1 architecture](docs/architecture.md),
+[decision log](docs/decisions.md), [seven-phase plan](docs/plan.md),
+[Phase 1 lesson](docs/lessons/phase-1.md), [Phase 2 study guide](docs/lessons/phase-2.md),
 and [current project state](PROJECT_STATE.md).
 
 ## Current limits
 
-There is no authentication, queue admission limit, job execution, running-job cancellation,
-worker failure recovery, GPU execution, or production readiness. Workload/resource bounds validate
-requests; they do not enforce process memory isolation. Priority is stored but not acted on yet.
+There is no public API authentication, queue admission limit, running-job cancellation,
+worker failure recovery, GPU execution/simulation, or production readiness. The shared cluster token
+is a local development boundary, not per-worker authorization. Workload/resource bounds validate
+requests; they do not enforce per-job memory isolation. Priority is stored but not acted on yet.
+Workers report RSS periodically, but reports do not implement failure detection or leases. Abruptly
+stopping a worker can strand its assigned/running jobs and reservations indefinitely. Stop workers
+gracefully while the API is available; fresh parent starts use new worker IDs. See the execution
+document for reset/recovery limitations. Resource reservations are not measured CPU utilization.
 Repeated submissions create distinct jobs, even if an earlier response was lost. Do not expose
 this local teaching deployment to the internet. Seven phases are review gates rather than a
 promise of seven calendar days; credible failure testing and benchmarking may take longer.

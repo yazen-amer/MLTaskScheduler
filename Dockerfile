@@ -10,9 +10,16 @@ USER app
 ENV PATH="/app/.venv/bin:$PATH"
 CMD ["uvicorn", "mlscheduler.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
 
-FROM runtime AS test
+FROM runtime AS worker
 USER root
-RUN uv sync --frozen --no-cache
+RUN uv sync --frozen --extra worker --no-dev --no-cache
+ENV OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+USER app
+CMD ["python", "-m", "mlscheduler.worker"]
+
+FROM worker AS test
+USER root
+RUN uv sync --frozen --extra worker --no-cache
 COPY tests ./tests
 USER app
 CMD ["pytest", "-q", "--basetemp=/tmp/mlscheduler-tests", "-p", "no:cacheprovider"]

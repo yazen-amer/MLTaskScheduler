@@ -10,4 +10,4 @@ __pycache__/
 dist/
 *.egg-info/
 .docker-local/
-.test-tmp/
+.test-tmp*/

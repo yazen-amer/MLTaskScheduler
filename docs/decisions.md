@@ -55,3 +55,30 @@ execution to observe would distract from the foundation. No paid cloud services 
   complete cluster capacity reservation design.
 - [FastAPI Docker deployment](https://fastapi.tiangolo.com/deployment/docker/):
   build an application container from an official Python base image.
+
+## ADR 006 — API-mediated assignment with transactional reservations
+
+Accepted in Phase 2. The scheduler and workers have no direct database access. The scheduler calls
+a bounded dispatch endpoint; API transactions reserve capacity and assign jobs together. All
+multi-row operations lock workers before jobs. This is simpler than a separate message broker and
+avoids a queue/database dual write. Cost: a centralized control plane, polling delay, and serialized
+placement across the worker table. It is a safe first execution baseline, not the final strategy design.
+
+## ADR 007 — Spawned CPU execution and a separate worker dependency extra
+
+Accepted in Phase 2. Spawned process pools isolate ML runtime state and CPU execution from worker
+control polling, reset seeds for each job, and permit concurrent child execution. Threads are an
+alternative but share RNG/model runtime state and complicate workload isolation. Starting a fresh
+interpreter per job is simpler to bound but repeats import costs. A pool amortizes those costs while
+still creating separate execution processes. Parent crashes are not recovered yet. Torch is pinned
+to the official CPU wheel index and omitted from API/scheduler images. The worker target uses
+Python 3.12; the host's 3.14 control-plane environment does not validate worker execution.
+
+## ADR 008 — Add replay-safe reports now; retain the Phase 4 recovery boundary
+
+Accepted in Phase 2. HTTP responses can be lost during ordinary execution, so registration is
+idempotent for one parent UUID, claims replay running assignments, and identical completion reports
+release capacity once. An in-memory map prevents the live parent from starting the same assignment
+twice. These mechanisms do not survive parent loss. Heartbeat expiry, lease renewal, retry attempts,
+crash recovery, submission idempotency, and running cancellation remain Phase 4. A fresh UUID per
+parent restart avoids blindly adopting an old registration; stale rows currently require intervention.

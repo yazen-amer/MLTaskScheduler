@@ -1,17 +1,27 @@
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
+from hmac import compare_digest
 from uuid import UUID
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Response
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response
 from fastapi.responses import JSONResponse
-from sqlalchemy import text
+from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from mlscheduler import cluster
 from mlscheduler.config import Settings
 from mlscheduler.db import make_engine, make_session_factory
-from mlscheduler.models import JobStatus
-from mlscheduler.schemas import JobSubmission, JobView
+from mlscheduler.models import JobStatus, Worker
+from mlscheduler.schemas import (
+    Assignment,
+    Completion,
+    JobSubmission,
+    JobView,
+    ResourceReport,
+    WorkerRegistration,
+    WorkerView,
+)
 from mlscheduler.service import (
     MissingJob,
     TransitionConflict,
@@ -23,10 +33,11 @@ from mlscheduler.service import (
 
 
 def create_app(settings: Settings | None = None, session_factory=None) -> FastAPI:
+    settings = settings or Settings()
     factory = session_factory
     engine = None
     if factory is None:
-        engine = make_engine((settings or Settings()).database_url)
+        engine = make_engine(settings.database_url)
         factory = make_session_factory(engine)
 
     @asynccontextmanager
@@ -41,6 +52,14 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
         with factory() as session:
             yield session
 
+    def require_cluster_token(x_cluster_token: str = Header(default="")):
+        if not compare_digest(x_cluster_token.encode(), settings.cluster_token.encode()):
+            raise HTTPException(401, "Invalid cluster token")
+
+    @app.exception_handler(cluster.MissingWorker)
+    async def missing_worker_handler(request, exc):
+        return JSONResponse(status_code=404, content={"detail": "Worker not found"})
+
     @app.exception_handler(MissingJob)
     async def missing_handler(request, exc):
         return JSONResponse(status_code=404, content={"detail": "Job not found"})
@@ -48,7 +67,7 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
     @app.exception_handler(TransitionConflict)
     async def conflict_handler(request, exc):
         return JSONResponse(
-            status_code=409, content={"detail": "Job cannot be cancelled in this state"}
+            status_code=409, content={"detail": "State, ownership, or payload conflict"}
         )
 
     @app.get("/health/live")
@@ -88,5 +107,54 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
     @app.post("/v1/jobs/{job_id}/cancel", response_model=JobView)
     def cancel(job_id: UUID, session: Session = Depends(session_dependency)):
         return cancel_job(session, job_id)
+
+    @app.get("/v1/workers", response_model=list[WorkerView])
+    def workers(session: Session = Depends(session_dependency)):
+        return list(session.scalars(select(Worker).order_by(Worker.id)))
+
+    internal = [Depends(require_cluster_token)]
+
+    @app.post("/internal/workers", response_model=WorkerView, dependencies=internal)
+    def register(body: WorkerRegistration, session: Session = Depends(session_dependency)):
+        return cluster.register_worker(session, body)
+
+    @app.post("/internal/dispatch", dependencies=internal)
+    def dispatch(session: Session = Depends(session_dependency)):
+        return {"assigned": cluster.dispatch(session)}
+
+    @app.post(
+        "/internal/workers/{worker_id}/claim",
+        response_model=list[Assignment],
+        dependencies=internal,
+    )
+    def claim(worker_id: UUID, session: Session = Depends(session_dependency)):
+        return cluster.claim_assignments(session, worker_id)
+
+    @app.post(
+        "/internal/workers/{worker_id}/jobs/{job_id}/complete",
+        response_model=JobView,
+        dependencies=internal,
+    )
+    def complete(
+        worker_id: UUID,
+        job_id: UUID,
+        body: Completion,
+        session: Session = Depends(session_dependency),
+    ):
+        return cluster.complete_job(session, worker_id, job_id, body)
+
+    @app.post(
+        "/internal/workers/{worker_id}/resources", response_model=WorkerView, dependencies=internal
+    )
+    def report(
+        worker_id: UUID, body: ResourceReport, session: Session = Depends(session_dependency)
+    ):
+        return cluster.report_resources(session, worker_id, body.rss_mb)
+
+    @app.post(
+        "/internal/workers/{worker_id}/drain", response_model=WorkerView, dependencies=internal
+    )
+    def drain(worker_id: UUID, session: Session = Depends(session_dependency)):
+        return cluster.drain_worker(session, worker_id)
 
     return app

@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from mlscheduler.models import JobStatus, WorkloadKind
 
@@ -61,3 +61,71 @@ class JobView(BaseModel):
     updated_at: datetime
     version: int
     error: str | None
+    worker_id: UUID | None
+    assigned_at: datetime | None
+    started_at: datetime | None
+    finished_at: datetime | None
+    result: dict | None
+
+
+class WorkerRegistration(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: UUID
+    name: str = Field(min_length=1, max_length=128)
+    cpu: int = Field(ge=1, le=64, strict=True)
+    memory_mb: int = Field(ge=64, le=262144, strict=True)
+    max_jobs: int = Field(ge=1, le=64, strict=True)
+
+
+class WorkerView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: UUID
+    name: str
+    cpu: int
+    memory_mb: int
+    max_jobs: int
+    accepting: bool
+    reserved_cpu: int
+    reserved_memory_mb: int
+    reserved_jobs: int
+    reported_rss_mb: int
+    registered_at: datetime
+    last_report_at: datetime | None
+
+
+class ResourceReport(StrictModel):
+    rss_mb: int = Field(ge=0, le=1048576)
+
+
+class Assignment(JobView):
+    assignment_token: UUID
+
+
+class ExecutionResult(StrictModel):
+    workload: Literal["inference", "training"]
+    device: Literal["cpu"]
+    hostname: str = Field(min_length=1, max_length=128)
+    pid: int = Field(ge=1)
+    torch_version: str = Field(max_length=64)
+    duration_seconds: float = Field(ge=0, allow_inf_nan=False)
+    execution_started_unix: float = Field(ge=0, allow_inf_nan=False)
+    execution_finished_unix: float = Field(ge=0, allow_inf_nan=False)
+    initial_loss: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    final_loss: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    checksum: float | None = Field(default=None, allow_inf_nan=False)
+
+
+class Completion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    assignment_token: UUID
+    outcome: Literal["succeeded", "failed"]
+    result: ExecutionResult | None = None
+    error: str | None = Field(default=None, min_length=1, max_length=2048)
+
+    @model_validator(mode="after")
+    def consistent_outcome(self):
+        if self.outcome == "succeeded" and (self.result is None or self.error is not None):
+            raise ValueError("Success requires a result and no error")
+        if self.outcome == "failed" and (self.error is None or self.result is not None):
+            raise ValueError("Failure requires an error and no result")
+        return self

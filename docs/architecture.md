@@ -1,4 +1,7 @@
-# Architecture and contracts
+# Phase 1 architecture and contracts (historical)
+
+This records the Phase 1 design and guarantees. For the implemented Phase 2 lifecycle, worker
+protocol, current deployment and remaining failure boundaries, read [execution.md](execution.md).
 
 ## Scope
 
