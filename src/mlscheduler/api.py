@@ -120,7 +120,16 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
 
     @app.post("/internal/dispatch", dependencies=internal)
     def dispatch(session: Session = Depends(session_dependency)):
-        return {"assigned": cluster.dispatch(session)}
+        return {"assigned": cluster.dispatch(session, settings.scheduling_strategy)}
+
+    @app.get("/v1/scheduling")
+    def scheduling():
+        return {
+            "strategy": settings.scheduling_strategy,
+            "queue_order": "priority_desc_then_fifo",
+            "backfill": True,
+            "batch_size": 64,
+        }
 
     @app.post(
         "/internal/workers/{worker_id}/claim",

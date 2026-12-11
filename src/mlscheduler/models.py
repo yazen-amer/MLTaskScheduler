@@ -50,6 +50,7 @@ class Job(Base):
         CheckConstraint("version >= 1", name="valid_version"),
         Index("ix_jobs_queue", "status", "created_at", "id"),
         Index("ix_jobs_worker_status", "worker_id", "status"),
+        Index("ix_jobs_priority_queue", "status", "priority", "created_at", "id"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
@@ -105,3 +106,10 @@ class Worker(Base):
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
     last_report_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class SchedulerState(Base):
+    __tablename__ = "scheduler_state"
+    __table_args__ = (CheckConstraint("id = 1", name="scheduler_singleton"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    last_worker_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)

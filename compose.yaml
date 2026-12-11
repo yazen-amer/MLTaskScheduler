@@ -31,6 +31,7 @@ services:
     environment:
       MLS_DATABASE_URL: postgresql+psycopg://scheduler:scheduler@postgres:5432/scheduler
       MLS_CLUSTER_TOKEN: ${MLS_CLUSTER_TOKEN:-local-development-cluster-token}
+      MLS_SCHEDULING_STRATEGY: ${MLS_SCHEDULING_STRATEGY:-fifo}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

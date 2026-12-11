@@ -3,11 +3,12 @@
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from mlscheduler.models import Job, JobStatus, Worker
+from mlscheduler.models import Job, JobStatus, SchedulerState, Worker
+from mlscheduler.policies import Capacity, Request, Strategy, choose_worker
 from mlscheduler.schemas import Completion, WorkerRegistration
 from mlscheduler.service import MissingJob, TransitionConflict
 
@@ -43,36 +44,60 @@ def register_worker(session: Session, body: WorkerRegistration) -> Worker:
     return worker
 
 
-def dispatch(session: Session) -> int:
+def dispatch(session: Session, strategy: Strategy = Strategy.FIFO) -> int:
     # Every multi-row protocol operation locks workers before jobs, in UUID order.
     # Locking capacity as well as jobs prevents concurrent dispatchers overbooking a worker.
-    workers = list(session.scalars(select(Worker).order_by(Worker.id).with_for_update()))
+    state = None
+    if strategy == Strategy.ROUND_ROBIN:
+        # The cursor survives API restarts; lock it before workers, never after them.
+        state = session.scalar(
+            select(SchedulerState).where(SchedulerState.id == 1).with_for_update()
+        )
+        if state is None:
+            raise RuntimeError("Scheduler state missing; apply migration 0003")
+    workers = list(
+        session.scalars(
+            select(Worker).where(Worker.accepting.is_(True)).order_by(Worker.id).with_for_update()
+        )
+    )
+    fits = [
+        and_(Job.cpu <= w.cpu - w.reserved_cpu, Job.memory_mb <= w.memory_mb - w.reserved_memory_mb)
+        for w in workers
+        if w.reserved_jobs < w.max_jobs
+    ]
+    if not fits:
+        session.commit()
+        return 0
     jobs = session.scalars(
         select(Job)
-        .where(Job.status == JobStatus.QUEUED)
-        .order_by(Job.created_at, Job.id)
+        # Feasibility BEFORE LIMIT prevents infeasible rows from hiding runnable jobs.
+        .where(Job.status == JobStatus.QUEUED, Job.gpu == 0, or_(*fits))
+        .order_by(Job.priority.desc(), Job.created_at, Job.id)
         .limit(64)
         .with_for_update(skip_locked=True)
     )
     placed = 0
+    by_id = {worker.id: worker for worker in workers}
     for job in jobs:
-        for worker in workers:
-            if (
-                worker.accepting
-                and job.gpu == 0
-                and worker.reserved_cpu + job.cpu <= worker.cpu
-                and worker.reserved_memory_mb + job.memory_mb <= worker.memory_mb
-                and worker.reserved_jobs < worker.max_jobs
-            ):
-                worker.reserved_cpu += job.cpu
-                worker.reserved_memory_mb += job.memory_mb
-                worker.reserved_jobs += 1
-                job.worker_id = worker.id
-                job.assignment_token = uuid4()
-                job.status = JobStatus.ASSIGNED
-                job.assigned_at = job.updated_at = datetime.now(UTC)
-                placed += 1
-                break
+        selected = choose_worker(
+            Request(job.cpu, job.memory_mb, job.gpu),
+            [Capacity.from_worker(w) for w in workers],
+            strategy,
+            state.last_worker_id if state else None,
+        )
+        if selected is None:
+            continue  # Earlier placements may have consumed the query's initial free capacity.
+        worker = by_id[selected.id]
+        worker.reserved_cpu += job.cpu
+        worker.reserved_memory_mb += job.memory_mb
+        worker.reserved_jobs += 1
+        job.worker_id = worker.id
+        job.assignment_token = uuid4()
+        job.status = JobStatus.ASSIGNED
+        job.assigned_at = job.updated_at = datetime.now(UTC)
+        if state:
+            state.last_worker_id = worker.id
+        placed += 1
     session.commit()
     return placed
 
