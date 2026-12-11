@@ -1,0 +1,442 @@
+{
+  "description": "Phase 2 functional evidence; not a performance benchmark",
+  "jobs": [
+    {
+      "id": "3a248989-d4bd-4e49-9400-c5384d3c304c",
+      "kind": "training",
+      "status": "succeeded",
+      "parameters": {
+        "samples": 8192,
+        "epochs": 100,
+        "seed": 0
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-11T20:30:09.231785Z",
+      "updated_at": "2026-12-11T20:30:13.317281Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "cf04bc64-09f7-4738-88cf-4de81a8d6327",
+      "assigned_at": "2026-12-11T20:30:09.385785Z",
+      "started_at": "2026-12-11T20:30:09.566290Z",
+      "finished_at": "2026-12-11T20:30:13.317281Z",
+      "result": {
+        "workload": "training",
+        "device": "cpu",
+        "hostname": "3544384b6f61",
+        "pid": 9,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 3.09221469299996,
+        "execution_started_unix": 1797021010.172433,
+        "execution_finished_unix": 1797021013.2645721,
+        "initial_loss": 2.1034908294677734,
+        "final_loss": 1.6200151443481445,
+        "checksum": null
+      }
+    },
+    {
+      "id": "6078a2c5-f6a8-4154-9044-a9ac2aa2dd28",
+      "kind": "inference",
+      "status": "succeeded",
+      "parameters": {
+        "batch_size": 1024,
+        "iterations": 1000,
+        "seed": 1
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-11T20:30:09.276084Z",
+      "updated_at": "2026-12-11T20:30:11.292909Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "cf04bc64-09f7-4738-88cf-4de81a8d6327",
+      "assigned_at": "2026-12-11T20:30:09.385945Z",
+      "started_at": "2026-12-11T20:30:09.566310Z",
+      "finished_at": "2026-12-11T20:30:11.292909Z",
+      "result": {
+        "workload": "inference",
+        "device": "cpu",
+        "hostname": "3544384b6f61",
+        "pid": 12,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.8335589639998489,
+        "execution_started_unix": 1797021010.172437,
+        "execution_finished_unix": 1797021011.005906,
+        "initial_loss": null,
+        "final_loss": null,
+        "checksum": -225.28717041015625
+      }
+    },
+    {
+      "id": "be9a5ef1-718b-46ea-9597-899f2ca3ef74",
+      "kind": "training",
+      "status": "succeeded",
+      "parameters": {
+        "samples": 8192,
+        "epochs": 100,
+        "seed": 2
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-11T20:30:09.320426Z",
+      "updated_at": "2026-12-11T20:30:13.620523Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "d5408f63-e95f-46a7-ab07-3f22cf769856",
+      "assigned_at": "2026-12-11T20:30:09.386075Z",
+      "started_at": "2026-12-11T20:30:09.575214Z",
+      "finished_at": "2026-12-11T20:30:13.620523Z",
+      "result": {
+        "workload": "training",
+        "device": "cpu",
+        "hostname": "29a5596fc7c6",
+        "pid": 11,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 3.2200047240000913,
+        "execution_started_unix": 1797021010.172465,
+        "execution_finished_unix": 1797021013.3923523,
+        "initial_loss": 2.109118938446045,
+        "final_loss": 1.6174415349960327,
+        "checksum": null
+      }
+    },
+    {
+      "id": "60913c19-e966-495a-920a-24b7d36d65a1",
+      "kind": "inference",
+      "status": "succeeded",
+      "parameters": {
+        "batch_size": 1024,
+        "iterations": 1000,
+        "seed": 3
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-11T20:30:09.353099Z",
+      "updated_at": "2026-12-11T20:30:11.051055Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "d5408f63-e95f-46a7-ab07-3f22cf769856",
+      "assigned_at": "2026-12-11T20:30:09.386206Z",
+      "started_at": "2026-12-11T20:30:09.575227Z",
+      "finished_at": "2026-12-11T20:30:11.051055Z",
+      "result": {
+        "workload": "inference",
+        "device": "cpu",
+        "hostname": "29a5596fc7c6",
+        "pid": 8,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.8172602600000118,
+        "execution_started_unix": 1797021010.1724546,
+        "execution_finished_unix": 1797021010.989607,
+        "initial_loss": null,
+        "final_loss": null,
+        "checksum": 117.8114013671875
+      }
+    },
+    {
+      "id": "60eb2456-9cea-4038-9509-ba0d8d07ca69",
+      "kind": "training",
+      "status": "succeeded",
+      "parameters": {
+        "samples": 8192,
+        "epochs": 100,
+        "seed": 4
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-11T20:30:09.370425Z",
+      "updated_at": "2026-12-11T20:30:14.491863Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "d5408f63-e95f-46a7-ab07-3f22cf769856",
+      "assigned_at": "2026-12-11T20:30:11.276872Z",
+      "started_at": "2026-12-11T20:30:11.349518Z",
+      "finished_at": "2026-12-11T20:30:14.491863Z",
+      "result": {
+        "workload": "training",
+        "device": "cpu",
+        "hostname": "29a5596fc7c6",
+        "pid": 8,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 2.9754204839998692,
+        "execution_started_unix": 1797021011.3688345,
+        "execution_finished_unix": 1797021014.3442562,
+        "initial_loss": 2.086914539337158,
+        "final_loss": 1.5551129579544067,
+        "checksum": null
+      }
+    },
+    {
+      "id": "94b2c8b9-929e-4b66-bd5e-b060e73ac3c1",
+      "kind": "inference",
+      "status": "succeeded",
+      "parameters": {
+        "batch_size": 1024,
+        "iterations": 1000,
+        "seed": 5
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-11T20:30:09.393972Z",
+      "updated_at": "2026-12-11T20:30:12.453756Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "cf04bc64-09f7-4738-88cf-4de81a8d6327",
+      "assigned_at": "2026-12-11T20:30:11.543135Z",
+      "started_at": "2026-12-11T20:30:11.587714Z",
+      "finished_at": "2026-12-11T20:30:12.453756Z",
+      "result": {
+        "workload": "inference",
+        "device": "cpu",
+        "hostname": "3544384b6f61",
+        "pid": 12,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.6031976670001313,
+        "execution_started_unix": 1797021011.626899,
+        "execution_finished_unix": 1797021012.2300978,
+        "initial_loss": null,
+        "final_loss": null,
+        "checksum": -224.71725463867188
+      }
+    },
+    {
+      "id": "d9f0db8b-c568-4929-b10b-d189afa6f7d3",
+      "kind": "training",
+      "status": "succeeded",
+      "parameters": {
+        "samples": 8192,
+        "epochs": 100,
+        "seed": 6
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-11T20:30:09.411749Z",
+      "updated_at": "2026-12-11T20:30:14.474248Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "cf04bc64-09f7-4738-88cf-4de81a8d6327",
+      "assigned_at": "2026-12-11T20:30:12.609504Z",
+      "started_at": "2026-12-11T20:30:12.748104Z",
+      "finished_at": "2026-12-11T20:30:14.474248Z",
+      "result": {
+        "workload": "training",
+        "device": "cpu",
+        "hostname": "3544384b6f61",
+        "pid": 12,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 1.6817459480000707,
+        "execution_started_unix": 1797021012.7672007,
+        "execution_finished_unix": 1797021014.448947,
+        "initial_loss": 2.099642515182495,
+        "final_loss": 1.551659345626831,
+        "checksum": null
+      }
+    },
+    {
+      "id": "662b484a-a29c-41d0-9c88-3abc87c0a9f4",
+      "kind": "inference",
+      "status": "succeeded",
+      "parameters": {
+        "batch_size": 1024,
+        "iterations": 1000,
+        "seed": 7
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-11T20:30:09.425634Z",
+      "updated_at": "2026-12-11T20:30:14.533191Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "cf04bc64-09f7-4738-88cf-4de81a8d6327",
+      "assigned_at": "2026-12-11T20:30:13.425680Z",
+      "started_at": "2026-12-11T20:30:13.608857Z",
+      "finished_at": "2026-12-11T20:30:14.533191Z",
+      "result": {
+        "workload": "inference",
+        "device": "cpu",
+        "hostname": "3544384b6f61",
+        "pid": 9,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.560067090000075,
+        "execution_started_unix": 1797021013.64087,
+        "execution_finished_unix": 1797021014.200938,
+        "initial_loss": null,
+        "final_loss": null,
+        "checksum": -528.4332275390625
+      }
+    }
+  ],
+  "workers": [
+    {
+      "id": "0d972f27-e601-47d0-80e3-1544facb3c0c",
+      "name": "696e0be09704",
+      "cpu": 2,
+      "memory_mb": 1024,
+      "max_jobs": 2,
+      "accepting": false,
+      "reserved_cpu": 0,
+      "reserved_memory_mb": 0,
+      "reserved_jobs": 0,
+      "reported_rss_mb": 766,
+      "registered_at": "2026-12-04T02:45:22.279509Z",
+      "last_report_at": "2026-12-04T02:47:33.695258Z"
+    },
+    {
+      "id": "b9a95b2c-7c73-479b-9190-3601dd256812",
+      "name": "74012fc2ea24",
+      "cpu": 2,
+      "memory_mb": 1024,
+      "max_jobs": 2,
+      "accepting": false,
+      "reserved_cpu": 0,
+      "reserved_memory_mb": 0,
+      "reserved_jobs": 0,
+      "reported_rss_mb": 767,
+      "registered_at": "2026-12-04T02:45:19.261211Z",
+      "last_report_at": "2026-12-04T02:47:33.748879Z"
+    },
+    {
+      "id": "cf04bc64-09f7-4738-88cf-4de81a8d6327",
+      "name": "3544384b6f61",
+      "cpu": 2,
+      "memory_mb": 1024,
+      "max_jobs": 2,
+      "accepting": true,
+      "reserved_cpu": 0,
+      "reserved_memory_mb": 0,
+      "reserved_jobs": 0,
+      "reported_rss_mb": 770,
+      "registered_at": "2026-12-11T19:57:04.026316Z",
+      "last_report_at": "2026-12-11T20:30:13.910470Z"
+    },
+    {
+      "id": "d5408f63-e95f-46a7-ab07-3f22cf769856",
+      "name": "29a5596fc7c6",
+      "cpu": 2,
+      "memory_mb": 1024,
+      "max_jobs": 2,
+      "accepting": true,
+      "reserved_cpu": 0,
+      "reserved_memory_mb": 0,
+      "reserved_jobs": 0,
+      "reported_rss_mb": 774,
+      "registered_at": "2026-12-11T19:57:03.075533Z",
+      "last_report_at": "2026-12-11T20:30:13.938285Z"
+    }
+  ],
+  "peak_sampled_running_jobs": 4,
+  "overlapping_execution_pairs": [
+    {
+      "left": "3a248989-d4bd-4e49-9400-c5384d3c304c",
+      "right": "6078a2c5-f6a8-4154-9044-a9ac2aa2dd28",
+      "different_workers": false,
+      "different_processes": true
+    },
+    {
+      "left": "3a248989-d4bd-4e49-9400-c5384d3c304c",
+      "right": "be9a5ef1-718b-46ea-9597-899f2ca3ef74",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "3a248989-d4bd-4e49-9400-c5384d3c304c",
+      "right": "60913c19-e966-495a-920a-24b7d36d65a1",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "3a248989-d4bd-4e49-9400-c5384d3c304c",
+      "right": "60eb2456-9cea-4038-9509-ba0d8d07ca69",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "3a248989-d4bd-4e49-9400-c5384d3c304c",
+      "right": "94b2c8b9-929e-4b66-bd5e-b060e73ac3c1",
+      "different_workers": false,
+      "different_processes": true
+    },
+    {
+      "left": "3a248989-d4bd-4e49-9400-c5384d3c304c",
+      "right": "d9f0db8b-c568-4929-b10b-d189afa6f7d3",
+      "different_workers": false,
+      "different_processes": true
+    },
+    {
+      "left": "6078a2c5-f6a8-4154-9044-a9ac2aa2dd28",
+      "right": "be9a5ef1-718b-46ea-9597-899f2ca3ef74",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "6078a2c5-f6a8-4154-9044-a9ac2aa2dd28",
+      "right": "60913c19-e966-495a-920a-24b7d36d65a1",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "be9a5ef1-718b-46ea-9597-899f2ca3ef74",
+      "right": "60913c19-e966-495a-920a-24b7d36d65a1",
+      "different_workers": false,
+      "different_processes": true
+    },
+    {
+      "left": "be9a5ef1-718b-46ea-9597-899f2ca3ef74",
+      "right": "60eb2456-9cea-4038-9509-ba0d8d07ca69",
+      "different_workers": false,
+      "different_processes": true
+    },
+    {
+      "left": "be9a5ef1-718b-46ea-9597-899f2ca3ef74",
+      "right": "94b2c8b9-929e-4b66-bd5e-b060e73ac3c1",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "be9a5ef1-718b-46ea-9597-899f2ca3ef74",
+      "right": "d9f0db8b-c568-4929-b10b-d189afa6f7d3",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "60eb2456-9cea-4038-9509-ba0d8d07ca69",
+      "right": "94b2c8b9-929e-4b66-bd5e-b060e73ac3c1",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "60eb2456-9cea-4038-9509-ba0d8d07ca69",
+      "right": "d9f0db8b-c568-4929-b10b-d189afa6f7d3",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "60eb2456-9cea-4038-9509-ba0d8d07ca69",
+      "right": "662b484a-a29c-41d0-9c88-3abc87c0a9f4",
+      "different_workers": true,
+      "different_processes": true
+    },
+    {
+      "left": "d9f0db8b-c568-4929-b10b-d189afa6f7d3",
+      "right": "662b484a-a29c-41d0-9c88-3abc87c0a9f4",
+      "different_workers": false,
+      "different_processes": true
+    }
+  ]
+}

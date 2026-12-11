@@ -1,9 +1,9 @@
 # Distributed ML Workload Scheduler
 
 An incremental systems project: a durable control plane for resource-aware ML execution.
-**Phases 1 and 2 are implemented:** persistent job APIs and genuine distributed CPU PyTorch execution.
+**Phases 1–3 are implemented:** persistent job APIs and genuine distributed CPU PyTorch execution.
 A separate scheduler places work; independent worker containers run inference and lightweight training.
-Scheduling policy comparisons and failure recovery remain future phases. No performance claims exist yet.
+FIFO, round-robin and resource-aware placement are available with priority ordering. Crash recovery remains a future phase. Initial selection-call timings are recorded without throughput or speedup claims.
 
 ## Run locally
 
@@ -122,14 +122,14 @@ processes. API and scheduler images contain no PyTorch. The scheduling implement
 | Durable jobs, explicit migrations, local Compose | Implemented |
 | Atomic queued cancellation and ORM version checks | Implemented; not a complete worker fencing protocol |
 | Independent CPU workers, reservations, real inference/training | Implemented in Phase 2 |
-| FIFO/round-robin/resource-aware comparison and priorities | Phase 3; basic first-fit dispatch only today |
+| FIFO/round-robin/resource-aware placement and priorities | Implemented in Phase 3 |
 | Heartbeats, leases, retries, submission idempotency | Phase 4 |
 | Benchmarks, Prometheus, CI, operational hardening | Phases 5–6 |
 | Final audit, verified resume bullets, mock interview | Phase 7 |
 
-See [current execution contracts](docs/execution.md), [Phase 1 architecture](docs/architecture.md),
+See [current scheduling contracts](docs/scheduling.md), [execution contracts](docs/execution.md), [Phase 1 architecture](docs/architecture.md),
 [decision log](docs/decisions.md), [seven-phase plan](docs/plan.md),
-[Phase 1 lesson](docs/lessons/phase-1.md), [Phase 2 study guide](docs/lessons/phase-2.md),
+[Phase 1 lesson](docs/lessons/phase-1.md), [Phase 2 study guide](docs/lessons/phase-2.md), [Phase 3 study guide](docs/lessons/phase-3.md),
 and [current project state](PROJECT_STATE.md).
 
 ## Current limits
@@ -137,7 +137,7 @@ and [current project state](PROJECT_STATE.md).
 There is no public API authentication, queue admission limit, running-job cancellation,
 worker failure recovery, GPU execution/simulation, or production readiness. The shared cluster token
 is a local development boundary, not per-worker authorization. Workload/resource bounds validate
-requests; they do not enforce per-job memory isolation. Priority is stored but not acted on yet.
+requests; they do not enforce per-job memory isolation. Priority orders queued feasible work; placement is non-preemptive. Backfilling and strict priorities can still cause starvation under sustained load.
 Workers report RSS periodically, but reports do not implement failure detection or leases. Abruptly
 stopping a worker can strand its assigned/running jobs and reservations indefinitely. Stop workers
 gracefully while the API is available; fresh parent starts use new worker IDs. See the execution
@@ -145,3 +145,21 @@ document for reset/recovery limitations. Resource reservations are not measured 
 Repeated submissions create distinct jobs, even if an earlier response was lost. Do not expose
 this local teaching deployment to the internet. Seven phases are review gates rather than a
 promise of seven calendar days; credible failure testing and benchmarking may take longer.
+
+## Select a scheduling policy
+
+```powershell
+$env:MLS_SCHEDULING_STRATEGY = 'round_robin' # fifo (default), round_robin, resource_aware
+docker compose up -d --no-deps --force-recreate --wait api
+Invoke-RestMethod http://127.0.0.1:8000/v1/scheduling
+uv run python benchmarks/placement.py
+```
+
+The API owns policy configuration. All policies use priority descending and FIFO within a priority
+class, with the same resource feasibility and backfill rules. Round-robin's cursor persists in
+PostgreSQL. Resource-aware placement packs by normalized residual CPU/memory; it uses reservations,
+not measured utilization or estimated job duration. Feasibility is filtered before the batch limit.
+
+[Initial raw decision timings](benchmarks/results/phase-3-placement.json) cover five trials at 4/16/64
+worker snapshots per policy. Best-fit costs more selection CPU in this baseline. The measurement
+excludes SQL, HTTP, queueing and ML execution; throughput benefits have not been established.

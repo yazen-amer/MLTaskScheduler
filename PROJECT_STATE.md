@@ -2,12 +2,12 @@
 
 ## Resume here
 
-Phases 1 and 2 are complete and verified. **STOP: Phase 3 requires explicit user approval.**
+Phases 1–3 are complete and verified. **STOP: Phase 4 requires explicit user approval.**
 The user approved Phase 2 and requested a GitHub push plus its study guide on December 3, 2026.
 Repository: https://github.com/yazen-amer/MLTaskScheduler (private). `main` tracks `origin/main`.
-No phase beyond Phase 2 has been started.
+The user approved Phase 3 on December 11, 2026. No phase beyond Phase 3 has been started.
 
-Read `README.md`, `docs/execution.md`, `docs/decisions.md`, and `docs/plan.md` before changing
+Read `README.md`, `docs/scheduling.md`, `docs/execution.md`, `docs/decisions.md`, and `docs/plan.md` before changing
 architecture. `docs/architecture.md` is now labelled as the historical Phase 1 design.
 The user reviews and studies each phase for 60-90 minutes; do not implement all remaining phases
 in one session. Lessons and separate answers are under `docs/lessons/`.
@@ -20,7 +20,9 @@ in one session. Lessons and separate answers are under `docs/lessons/`.
   transactional resource reservations, assignment/claim/completion protocol, real CPU PyTorch
   inference and training, bounded child-process concurrency, resource reporting, graceful drain,
   replay-safe live-parent HTTP operations, tests, raw functional evidence and study guide.
-- Phases 3-7: not started.
+- Phase 3: FIFO, persistent round-robin and resource-aware best-fit placement, priority/FIFO queue
+  ordering, feasibility-before-LIMIT, concurrency tests, initial policy timing baselines and lesson.
+- Phases 4–7: not started.
 
 ## Architectural decisions
 
@@ -28,9 +30,10 @@ in one session. Lessons and separate answers are under `docs/lessons/`.
 - No Redis yet: polling the database through the API avoids a queue/database dual-write boundary.
 - API owns transactions. Scheduler/worker processes communicate through internal HTTP endpoints,
   requiring a shared development token; they need no database credentials.
-- Dispatch locks workers in UUID order, then up to 64 oldest queued jobs. It uses basic first-fit
-  backfilling within that window. Assignment and CPU/memory/job-slot reservations commit together.
-  All-worker locking is intentionally simple and limits scaling. Priority is not used yet.
+- Dispatch locks accepting workers in UUID order; round-robin locks its singleton cursor first.
+  SQL filters current feasibility before LIMIT 64, then orders priority descending/time/UUID.
+  All policies backfill and recheck reservations after each placement. Assignment and cursor
+  changes commit atomically. All-worker locks and O(W) SQL predicates still limit scaling.
 - Lifecycle: queued -> assigned -> running -> succeeded/failed, or queued -> cancelled.
   Assigned/running cancellation remains 409 until a proper cancellation protocol exists.
 - Job ORM version checks remain enabled. Current worker ID and assignment token validate results.
@@ -86,8 +89,8 @@ Details: `docs/verification/phase-2.md`; raw results: `docs/verification/phase-2
   or unexpected process-pool failure can still strand work. Old worker registrations are retained.
 - Resource reports contain process-tree RSS and receipt time, not measured CPU utilization or
   per-job peak RAM. RSS may double-count shared pages. cgroup v2 discovery has a documented v1 limit.
-- Basic dispatch can starve feasible jobs behind 64 infeasible queued jobs; it locks all workers.
-  Phase 3 must define queue fairness/backfill policy and compare strategies without confounding them.
+- Phase 3 fixes the infeasible 64-row window bug. Strict priorities may still starve lower priorities;
+  backfill may starve large jobs. No aging, preemption or starvation-freedom guarantee exists.
 - Public API is unauthenticated. Shared internal token is a known local default, not per-worker
   authorization. Export MLS_CLUSTER_TOKEN before Compose to change it across components.
 - GPU requests remain queued. No exactly-once or crash-resilient delivery guarantee is claimed.
@@ -103,14 +106,29 @@ Details: `docs/verification/phase-2.md`; raw results: `docs/verification/phase-2
 - Base images use mutable version tags. Local containers share one physical host; no multi-machine
   scalability claim is supported. No raw Phase 5 benchmark data or resume performance metrics exist.
 
+## Phase 3 implementation and verification
+
+- `policies.py`: immutable Request/Capacity, common fits, deterministic first-fit/round-robin/best-fit.
+- `models.SchedulerState` and migration 0003: singleton durable cursor; priority queue index.
+- `cluster.dispatch`: shared feasible-priority queue, worker locks, rechecked snapshots, atomic cursor.
+- `GET /v1/scheduling` reports API policy; MLS_SCHEDULING_STRATEGY controls it in Compose.
+- Full Linux/Python 3.12/PyTorch/PostgreSQL suite: **52 passed, 1 dependency warning**.
+- Host: 42 passed, 8 skipped; no host PyTorch/PostgreSQL execution claim. Cache ACL warning observed.
+- `tests/test_policies.py` includes all-policy concurrent submissions/dispatch, heterogeneous nodes,
+  exhaustion, priorities, 70 infeasible jobs, and cursor persistence. Existing migrations still pass.
+- `benchmarks/placement.py` retains 45 trials of pure selection-call timing with seed/platform metadata.
+  Ryzen 5 8640HS, 6 physical/12 logical cores, Windows, Python 3.14.4. Not a full scheduler benchmark.
+- `docs/verification/phase-3.md` and per-policy raw JSON record two-worker functional checks.
+- Read `docs/lessons/phase-3.md`; answers are separate. Phase 4 remains explicitly unapproved.
+
 ## Next phase objectives - only after explicit approval
 
-1. Define separate queue ordering and worker-selection interfaces; document baseline/backfill rules.
-2. Implement FIFO, round-robin and resource-aware placement with priorities and resource constraints.
-3. Test heterogeneous capacity, resource exhaustion, concurrent submissions and fairness edge cases.
-4. Resolve or explicitly bound the infeasible-window starvation issue in the policy design.
-5. Establish initial reproducible baselines without making unmeasured performance claims.
-6. Review, test, document, commit, push if authorized, produce the Phase 3 lesson and stop for approval.
+1. Design worker liveness/incarnations, job attempts, server-timed leases and ownership fencing.
+2. Add bounded retries and safe resource reclamation after confirmed/expired execution ownership.
+3. Address lost/delayed reports, worker crashes, interrupted jobs and cancellation races.
+4. Add submission idempotency and define actual delivery/execution guarantees without exactly-once claims.
+5. Run fault-injection and race tests, document limitations and provide the Phase 4 lesson.
+6. Commit genuine progress, push if authorized, then stop before Phase 5.
 
-Before advancing, invite the user to explain why assignment/reservation share a transaction, how a
-live-parent HTTP replay differs from crash recovery, and why more concurrency may hurt throughput.
+Before advancing, invite the user to explain when best-fit helps/hurts, why the cursor commits
+with assignment, and why decision-call speed does not establish end-to-end throughput.

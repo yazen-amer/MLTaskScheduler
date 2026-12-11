@@ -56,6 +56,24 @@ execution to observe would distract from the foundation. No paid cloud services 
 - [FastAPI Docker deployment](https://fastapi.tiangolo.com/deployment/docker/):
   build an application container from an official Python base image.
 
+## ADR 009 — Compare placement under a shared feasible-priority queue
+
+Accepted in Phase 3. FIFO/first-fit, round-robin and resource-aware best-fit vary worker selection
+while sharing priority-descending/FIFO candidate ordering and backfilling. Equal priorities provide
+the global FIFO comparison. Priority is non-preemptive. SQL feasibility precedes the batch limit,
+fixing the Phase 2 infeasible-prefix starvation bug. Strict head blocking, aging and runtime estimates
+would change the experiment; they are not silently mixed into one policy. Remaining priority/large-job
+starvation is documented. A pure immutable snapshot interface keeps policy tests separate from locks.
+
+## ADR 010 — Persist rotation and keep measurement scope explicit
+
+Accepted in Phase 3. Round-robin uses a singleton PostgreSQL row locked before workers and committed
+with assignments. A UUID cursor handles changing membership more safely than a numeric list index;
+it costs another coordination point. Best-fit minimizes normalized residual CPU+memory and uses
+reserved capacity, not inaccurate per-job estimates from process-tree RSS. Initial timing baselines
+measure only pure selection calls across fixed seeded snapshots with all trials retained. They do not
+support a throughput or utilization claim. Full workload benchmarking remains Phase 5.
+
 ## ADR 006 — API-mediated assignment with transactional reservations
 
 Accepted in Phase 2. The scheduler and workers have no direct database access. The scheduler calls

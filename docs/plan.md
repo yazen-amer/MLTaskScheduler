@@ -14,7 +14,10 @@ The original seven-day estimate is aspirational; benchmark rigor takes precedenc
 | 6: Readiness | Structured logs, Prometheus, CI including PostgreSQL, integration/end-to-end tests, configuration/security/resource review, polished reproducible setup |
 | 7: Audit and interviews | Resolve critical bugs, document scaling/SPOFs, three evidence-backed resume bullets, complete interview guide and interactive mock interview |
 
-## Planned policy comparisons (not implemented)
+## Original policy design (implemented and refined in Phase 3)
+
+The exact current policies, priority semantics, complexity and limits are documented in
+[scheduling.md](scheduling.md). The paragraphs below retain the initial design reasoning.
 
 Let J be pending jobs and W workers. With a preordered queue, first-fit FIFO examines up to W
 workers for the oldest job: O(W) per placement. Strict FIFO can block the queue behind an oversized
