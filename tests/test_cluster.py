@@ -57,7 +57,7 @@ def test_dispatch_claim_and_idempotent_completion(client):
     client.post("/internal/workers", json=worker, headers=TOKEN)
     jobs = [client.post("/v1/jobs", json={"kind": "inference"}).json() for _ in range(3)]
     assert client.post("/internal/dispatch", headers=TOKEN).json() == {"assigned": 2}
-    assert client.post(f"/v1/jobs/{jobs[0]['id']}/cancel").status_code == 409
+    assert client.get(f"/v1/jobs/{jobs[0]['id']}").json()["status"] == "assigned"
     root = f"/internal/workers/{worker['id']}"
     assignments = client.post(root + "/claim", headers=TOKEN).json()
     assert len(assignments) == 2 and all(j["status"] == "running" for j in assignments)

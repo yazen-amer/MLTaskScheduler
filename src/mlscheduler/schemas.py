@@ -34,6 +34,7 @@ class InferenceJob(StrictModel):
     parameters: InferenceParameters = Field(default_factory=InferenceParameters)
     resources: Resources = Field(default_factory=Resources)
     priority: int = Field(default=0, ge=0, le=100)
+    max_attempts: int = Field(default=3, ge=1, le=5)
 
 
 class TrainingJob(StrictModel):
@@ -41,6 +42,7 @@ class TrainingJob(StrictModel):
     parameters: TrainingParameters = Field(default_factory=TrainingParameters)
     resources: Resources = Field(default_factory=Resources)
     priority: int = Field(default=0, ge=0, le=100)
+    max_attempts: int = Field(default=3, ge=1, le=5)
 
 
 JobSubmission = Annotated[InferenceJob | TrainingJob, Field(discriminator="kind")]
@@ -66,6 +68,9 @@ class JobView(BaseModel):
     started_at: datetime | None
     finished_at: datetime | None
     result: dict | None
+    max_attempts: int
+    attempt_count: int
+    next_eligible_at: datetime | None
 
 
 class WorkerRegistration(BaseModel):
@@ -91,6 +96,10 @@ class WorkerView(BaseModel):
     reported_rss_mb: int
     registered_at: datetime
     last_report_at: datetime | None
+    last_heartbeat_at: datetime | None
+    expires_at: datetime | None
+    retired: bool
+    heartbeat_sequence: int
 
 
 class ResourceReport(StrictModel):
@@ -99,6 +108,25 @@ class ResourceReport(StrictModel):
 
 class Assignment(JobView):
     assignment_token: UUID
+
+
+class Heartbeat(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sequence: int = Field(ge=1, strict=True)
+    active_tokens: list[UUID] = Field(default_factory=list, max_length=64)
+    rss_mb: int = Field(ge=0, le=1048576, strict=True)
+
+
+class AttemptView(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    number: int
+    worker_id: UUID
+    status: str
+    assigned_at: datetime
+    started_at: datetime | None
+    finished_at: datetime | None
+    lease_expires_at: datetime
+    error: str | None
 
 
 class ExecutionResult(StrictModel):
@@ -118,9 +146,10 @@ class ExecutionResult(StrictModel):
 class Completion(BaseModel):
     model_config = ConfigDict(extra="forbid")
     assignment_token: UUID
-    outcome: Literal["succeeded", "failed"]
+    outcome: Literal["succeeded", "failed", "cancelled"]
     result: ExecutionResult | None = None
     error: str | None = Field(default=None, min_length=1, max_length=2048)
+    retryable: bool = Field(default=False, strict=True)
 
     @model_validator(mode="after")
     def consistent_outcome(self):
@@ -128,4 +157,8 @@ class Completion(BaseModel):
             raise ValueError("Success requires a result and no error")
         if self.outcome == "failed" and (self.error is None or self.result is not None):
             raise ValueError("Failure requires an error and no result")
+        if self.outcome == "cancelled" and (self.result is not None or self.error is not None):
+            raise ValueError("Cancellation has neither result nor error")
+        if self.retryable and self.outcome != "failed":
+            raise ValueError("Only failed execution can request retry")
         return self

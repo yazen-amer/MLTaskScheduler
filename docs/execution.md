@@ -1,5 +1,9 @@
 # Execution contracts introduced in Phase 2
 
+Phase 4 supersedes the previous failure/cancellation boundaries and shared-pool execution model;
+see [current reliability contracts](reliability.md). Placement-policy rules remain unchanged.
+
+
 Phase 3 replaces the placement/window/priority descriptions below with the current
 [scheduling contract](scheduling.md). The worker claim, execution, completion and shutdown
 protocols remain as described here. Phase 2 placement sections are retained as historical context.

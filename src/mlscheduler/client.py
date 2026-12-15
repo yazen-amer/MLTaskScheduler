@@ -15,5 +15,5 @@ class ClusterClient:
             data=json.dumps(body or {}).encode(),
             headers={"Content-Type": "application/json", "X-Cluster-Token": self.token},
         )
-        with urlopen(request, timeout=5) as response:
+        with urlopen(request, timeout=2) as response:
             return json.load(response)

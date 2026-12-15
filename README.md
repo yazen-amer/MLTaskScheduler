@@ -1,9 +1,9 @@
 # Distributed ML Workload Scheduler
 
 An incremental systems project: a durable control plane for resource-aware ML execution.
-**Phases 1–3 are implemented:** persistent job APIs and genuine distributed CPU PyTorch execution.
+**Phases 1-4 are implemented:** persistent job APIs and genuine distributed CPU PyTorch execution.
 A separate scheduler places work; independent worker containers run inference and lightweight training.
-FIFO, round-robin and resource-aware placement are available with priority ordering. Crash recovery remains a future phase. Initial selection-call timings are recorded without throughput or speedup claims.
+FIFO, round-robin and resource-aware placement are available with priority ordering. Heartbeat/attempt leases, bounded retries, stale-report fencing, submission idempotency and running cancellation are implemented. Initial selection-call timings are recorded without throughput or speedup claims.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Invoke-RestMethod http://127.0.0.1:8000/v1/workers
 Poll the job URL until `succeeded` or `failed`; successful jobs contain a result with worker hostname,
 child PID, CPU device, PyTorch version, and checksum or training losses. To submit training, use
 `{"kind":"training","parameters":{"samples":256,"epochs":20,"seed":3}}`.
-Cancellation (`POST /v1/jobs/{id}/cancel`) works only while queued; assigned/running jobs return 409.
+Cancellation (`POST /v1/jobs/{id}/cancel`) stops queued/assigned work immediately. Running work becomes `cancelling` until its child is stopped and acknowledged or its ownership expires.
 
 Verify distributed execution, within-worker concurrency, and reservation release:
 
@@ -123,28 +123,27 @@ processes. API and scheduler images contain no PyTorch. The scheduling implement
 | Atomic queued cancellation and ORM version checks | Implemented; not a complete worker fencing protocol |
 | Independent CPU workers, reservations, real inference/training | Implemented in Phase 2 |
 | FIFO/round-robin/resource-aware placement and priorities | Implemented in Phase 3 |
-| Heartbeats, leases, retries, submission idempotency | Phase 4 |
+| Heartbeats, leases, bounded retries, idempotency and cancellation | Implemented in Phase 4 |
 | Benchmarks, Prometheus, CI, operational hardening | Phases 5–6 |
 | Final audit, verified resume bullets, mock interview | Phase 7 |
 
-See [current scheduling contracts](docs/scheduling.md), [execution contracts](docs/execution.md), [Phase 1 architecture](docs/architecture.md),
+See [reliability and delivery guarantees](docs/reliability.md), [current scheduling contracts](docs/scheduling.md), [execution contracts](docs/execution.md), [Phase 1 architecture](docs/architecture.md),
 [decision log](docs/decisions.md), [seven-phase plan](docs/plan.md),
-[Phase 1 lesson](docs/lessons/phase-1.md), [Phase 2 study guide](docs/lessons/phase-2.md), [Phase 3 study guide](docs/lessons/phase-3.md),
+[Phase 1 lesson](docs/lessons/phase-1.md), [Phase 2 study guide](docs/lessons/phase-2.md), [Phase 3 study guide](docs/lessons/phase-3.md), [Phase 4 study guide](docs/lessons/phase-4.md),
 and [current project state](PROJECT_STATE.md).
 
 ## Current limits
 
-There is no public API authentication, queue admission limit, running-job cancellation,
-worker failure recovery, GPU execution/simulation, or production readiness. The shared cluster token
-is a local development boundary, not per-worker authorization. Workload/resource bounds validate
-requests; they do not enforce per-job memory isolation. Priority orders queued feasible work; placement is non-preemptive. Backfilling and strict priorities can still cause starvation under sustained load.
-Workers report RSS periodically, but reports do not implement failure detection or leases. Abruptly
-stopping a worker can strand its assigned/running jobs and reservations indefinitely. Stop workers
-gracefully while the API is available; fresh parent starts use new worker IDs. See the execution
-document for reset/recovery limitations. Resource reservations are not measured CPU utilization.
-Repeated submissions create distinct jobs, even if an earlier response was lost. Do not expose
-this local teaching deployment to the internet. Seven phases are review gates rather than a
-promise of seven calendar days; credible failure testing and benchmarking may take longer.
+Public APIs remain unauthenticated; the shared internal token is a local development boundary,
+not per-worker authorization. Priority/backfill can starve some requests, and GPU requests have
+no eligible worker. The database and API are single points of failure. Container limits apply to
+whole workers, not individual jobs. Resource reservations are not measured CPU utilization.
+
+Recovery provides durable attempts and bounded retries, not exactly-once execution. Paused or
+partitioned old children can overlap replacement computation; current live-token checks fence their
+results. Retry budgets can fail a job without successful execution, and infeasible work can stay
+queued indefinitely. False suspicions are possible under load. Dedicated children allow independent
+cancellation but repeat Python/torch startup; full end-to-end benchmarking remains Phase 5.
 
 ## Select a scheduling policy
 
@@ -163,3 +162,28 @@ not measured utilization or estimated job duration. Feasibility is filtered befo
 [Initial raw decision timings](benchmarks/results/phase-3-placement.json) cover five trials at 4/16/64
 worker snapshots per policy. Best-fit costs more selection CPU in this baseline. The measurement
 excludes SQL, HTTP, queueing and ML execution; throughput benefits have not been established.
+
+## Phase 4: recovery and idempotency
+
+Before upgrading from Phase 3, stop the scheduler and drain old workers while their API is available.
+Migration 0004 refuses active legacy work and retires old registrations without inventing attempt history.
+
+```powershell
+docker compose --profile execution stop scheduler
+docker compose --profile execution stop worker
+docker compose --profile execution up --build -d --scale worker=2 --wait
+```
+
+Use a stable optional `Idempotency-Key` header when retrying submission. Same normalized request/key
+returns the original job; conflicting reuse is 409. Without a key, each submission is distinct.
+`max_attempts` defaults to 3 (allowed 1?5). Inspect `GET /v1/jobs/{id}/attempts` for durable history.
+
+```powershell
+$headers = @{ 'Idempotency-Key' = 'my-inference-001' }
+Invoke-RestMethod http://127.0.0.1:8000/v1/jobs -Method Post -Headers $headers -ContentType application/json -Body '{"kind":"inference","max_attempts":3}'
+# Run serially, with no unrelated jobs in this lab. This deliberately pauses/kills its workers:
+python scripts/faults.py
+```
+
+Read [the full reliability contract](docs/reliability.md) for cancellation acknowledgement, time
+semantics, retry/backoff rules, actual guarantees and short-lease false-suspicion limits.

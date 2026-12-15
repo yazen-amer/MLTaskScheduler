@@ -12,6 +12,7 @@ from sqlalchemy import (
     Index,
     Integer,
     String,
+    UniqueConstraint,
     Uuid,
 )
 from sqlalchemy.orm import Mapped, mapped_column
@@ -23,6 +24,7 @@ class JobStatus(enum.StrEnum):
     QUEUED = "queued"
     ASSIGNED = "assigned"
     RUNNING = "running"
+    CANCELLING = "cancelling"
     SUCCEEDED = "succeeded"
     FAILED = "failed"
     CANCELLED = "cancelled"
@@ -48,6 +50,11 @@ class Job(Base):
         CheckConstraint("cpu >= 1 AND memory_mb >= 64 AND gpu >= 0", name="valid_resources"),
         CheckConstraint("priority >= 0 AND priority <= 100", name="valid_priority"),
         CheckConstraint("version >= 1", name="valid_version"),
+        CheckConstraint(
+            "max_attempts >= 1 AND max_attempts <= 5 AND attempt_count >= 0 "
+            "AND attempt_count <= max_attempts",
+            name="job_attempt_budget",
+        ),
         Index("ix_jobs_queue", "status", "created_at", "id"),
         Index("ix_jobs_worker_status", "worker_id", "status"),
         Index("ix_jobs_priority_queue", "status", "priority", "created_at", "id"),
@@ -75,6 +82,13 @@ class Job(Base):
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     result: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    max_attempts: Mapped[int] = mapped_column(Integer, default=3)
+    attempt_count: Mapped[int] = mapped_column(Integer, default=0)
+    next_eligible_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    idempotency_key: Mapped[str | None] = mapped_column(String(128), unique=True, nullable=True)
+    request_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
     __mapper_args__ = {"version_id_col": version}
 
@@ -106,6 +120,36 @@ class Worker(Base):
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
     last_report_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_heartbeat_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    retired: Mapped[bool] = mapped_column(Boolean, default=False)
+    heartbeat_sequence: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class Attempt(Base):
+    __tablename__ = "attempts"
+    __table_args__ = (
+        UniqueConstraint("job_id", "number", name="attempt_number_unique"),
+        CheckConstraint("number >= 1", name="positive_attempt_number"),
+        CheckConstraint(
+            "status IN ('assigned','running','succeeded','failed','expired','cancelled')",
+            name="attempt_status",
+        ),
+        Index("ix_attempts_job", "job_id"),
+    )
+    token: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)
+    job_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("jobs.id"))
+    worker_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("workers.id"))
+    number: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(16))
+    assigned_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    lease_expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    error: Mapped[str | None] = mapped_column(String(2048), nullable=True)
+    report_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
 
 class SchedulerState(Base):

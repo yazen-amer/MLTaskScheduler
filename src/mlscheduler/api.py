@@ -12,10 +12,13 @@ from sqlalchemy.orm import Session
 from mlscheduler import cluster
 from mlscheduler.config import Settings
 from mlscheduler.db import make_engine, make_session_factory
-from mlscheduler.models import JobStatus, Worker
+from mlscheduler.errors import MissingWorker
+from mlscheduler.models import Attempt, JobStatus, Worker
 from mlscheduler.schemas import (
     Assignment,
+    AttemptView,
     Completion,
+    Heartbeat,
     JobSubmission,
     JobView,
     ResourceReport,
@@ -56,7 +59,7 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
         if not compare_digest(x_cluster_token.encode(), settings.cluster_token.encode()):
             raise HTTPException(401, "Invalid cluster token")
 
-    @app.exception_handler(cluster.MissingWorker)
+    @app.exception_handler(MissingWorker)
     async def missing_worker_handler(request, exc):
         return JSONResponse(status_code=404, content={"detail": "Worker not found"})
 
@@ -85,9 +88,14 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
 
     @app.post("/v1/jobs", response_model=JobView, status_code=201)
     def submit(
-        body: JobSubmission, response: Response, session: Session = Depends(session_dependency)
+        body: JobSubmission,
+        response: Response,
+        idempotency_key: str | None = Header(
+            default=None, min_length=1, max_length=128, pattern=r"^[A-Za-z0-9._:-]+$"
+        ),
+        session: Session = Depends(session_dependency),
     ):
-        job = submit_job(session, body)
+        job = submit_job(session, body, idempotency_key)
         response.headers["Location"] = f"/v1/jobs/{job.id}"
         return job
 
@@ -104,6 +112,15 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
     def read(job_id: UUID, session: Session = Depends(session_dependency)):
         return get_job(session, job_id)
 
+    @app.get("/v1/jobs/{job_id}/attempts", response_model=list[AttemptView])
+    def attempts(job_id: UUID, session: Session = Depends(session_dependency)):
+        get_job(session, job_id)
+        return list(
+            session.scalars(
+                select(Attempt).where(Attempt.job_id == job_id).order_by(Attempt.number)
+            )
+        )
+
     @app.post("/v1/jobs/{job_id}/cancel", response_model=JobView)
     def cancel(job_id: UUID, session: Session = Depends(session_dependency)):
         return cancel_job(session, job_id)
@@ -116,11 +133,21 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
 
     @app.post("/internal/workers", response_model=WorkerView, dependencies=internal)
     def register(body: WorkerRegistration, session: Session = Depends(session_dependency)):
-        return cluster.register_worker(session, body)
+        return cluster.register_worker(session, body, settings)
 
     @app.post("/internal/dispatch", dependencies=internal)
     def dispatch(session: Session = Depends(session_dependency)):
-        return {"assigned": cluster.dispatch(session, settings.scheduling_strategy)}
+        return {"assigned": cluster.dispatch(session, settings.scheduling_strategy, settings)}
+
+    @app.post("/internal/recover", dependencies=internal)
+    def recover(session: Session = Depends(session_dependency)):
+        from mlscheduler.recovery import recover as recover_expired
+
+        return {"recovered": recover_expired(session, settings)}
+
+    @app.post("/internal/workers/{worker_id}/heartbeat", dependencies=internal)
+    def heartbeat(worker_id: UUID, body: Heartbeat, session: Session = Depends(session_dependency)):
+        return cluster.heartbeat(session, worker_id, body, settings)
 
     @app.get("/v1/scheduling")
     def scheduling():
@@ -137,7 +164,7 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
         dependencies=internal,
     )
     def claim(worker_id: UUID, session: Session = Depends(session_dependency)):
-        return cluster.claim_assignments(session, worker_id)
+        return cluster.claim_assignments(session, worker_id, settings)
 
     @app.post(
         "/internal/workers/{worker_id}/jobs/{job_id}/complete",
@@ -150,7 +177,7 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
         body: Completion,
         session: Session = Depends(session_dependency),
     ):
-        return cluster.complete_job(session, worker_id, job_id, body)
+        return cluster.complete_job(session, worker_id, job_id, body, settings)
 
     @app.post(
         "/internal/workers/{worker_id}/resources", response_model=WorkerView, dependencies=internal

@@ -1,30 +1,51 @@
-from datetime import UTC, datetime
+import hashlib
+import json
 from uuid import UUID
 
-from sqlalchemy import select, update
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from mlscheduler.errors import MissingJob, TransitionConflict
 from mlscheduler.models import Job, JobStatus, WorkloadKind
+from mlscheduler.recovery import request_cancel
 from mlscheduler.schemas import InferenceJob, TrainingJob
 
 
-class MissingJob(Exception):
-    pass
+def submit_job(
+    session: Session, submission: InferenceJob | TrainingJob, idempotency_key: str | None = None
+) -> Job:
+    request_hash = hashlib.sha256(
+        json.dumps(
+            submission.model_dump(mode="json"), sort_keys=True, separators=(",", ":")
+        ).encode()
+    ).hexdigest()
 
+    def existing():
+        job = session.scalar(select(Job).where(Job.idempotency_key == idempotency_key))
+        if job is not None and job.request_hash != request_hash:
+            raise TransitionConflict
+        return job
 
-class TransitionConflict(Exception):
-    pass
-
-
-def submit_job(session: Session, submission: InferenceJob | TrainingJob) -> Job:
+    if idempotency_key is not None and (job := existing()) is not None:
+        return job
     job = Job(
         kind=WorkloadKind(submission.kind),
         parameters=submission.parameters.model_dump(),
         priority=submission.priority,
+        max_attempts=submission.max_attempts,
+        idempotency_key=idempotency_key,
+        request_hash=request_hash,
         **submission.resources.model_dump(),
     )
     session.add(job)
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        if idempotency_key is not None and (original := existing()) is not None:
+            return original
+        raise
     session.refresh(job)
     return job
 
@@ -44,16 +65,4 @@ def list_jobs(session: Session, status: JobStatus | None, limit: int, offset: in
 
 
 def cancel_job(session: Session, job_id: UUID) -> Job:
-    # One SQL statement makes the queued -> cancelled check and write atomic.
-    changed = session.execute(
-        update(Job)
-        .where(Job.id == job_id, Job.status == JobStatus.QUEUED)
-        .values(status=JobStatus.CANCELLED, updated_at=datetime.now(UTC), version=Job.version + 1)
-        .execution_options(synchronize_session=False)
-    ).rowcount
-    session.commit()
-    session.expire_all()
-    job = get_job(session, job_id)
-    if not changed and job.status != JobStatus.CANCELLED:
-        raise TransitionConflict
-    return job
+    return request_cancel(session, job_id)

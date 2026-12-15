@@ -32,6 +32,9 @@ services:
       MLS_DATABASE_URL: postgresql+psycopg://scheduler:scheduler@postgres:5432/scheduler
       MLS_CLUSTER_TOKEN: ${MLS_CLUSTER_TOKEN:-local-development-cluster-token}
       MLS_SCHEDULING_STRATEGY: ${MLS_SCHEDULING_STRATEGY:-fifo}
+      MLS_WORKER_TIMEOUT_SECONDS: ${MLS_WORKER_TIMEOUT_SECONDS:-30}
+      MLS_JOB_LEASE_SECONDS: ${MLS_JOB_LEASE_SECONDS:-30}
+      MLS_RETRY_BACKOFF_SECONDS: ${MLS_RETRY_BACKOFF_SECONDS:-1}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

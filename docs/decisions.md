@@ -56,6 +56,26 @@ execution to observe would distract from the foundation. No paid cloud services 
 - [FastAPI Docker deployment](https://fastapi.tiangolo.com/deployment/docker/):
   build an application container from an official Python base image.
 
+## ADR 011 — Durable attempts, sequenced heartbeat renewal and terminal receipts
+
+Accepted in Phase 4. Every assignment consumes a bounded retry budget and gets a new durable token
+and server-timed lease. Heartbeats renew current unexpired attempts, never revive expired ownership,
+and reject old sequence numbers. PostgreSQL clock_timestamp is read after locks, avoiding stale
+transaction-start timestamps. Recovery retires the entire suspect incarnation and closes/releases
+its active work atomically. This can interrupt sibling work but avoids reusing a possibly busy node.
+Accepted completion hashes preserve idempotency even after a new attempt begins. A unique job key
+and canonical request hash add submission idempotency without a second consistency store.
+
+## ADR 012 — Acknowledged cancellation with dedicated terminable children
+
+Accepted in Phase 4, superseding the reusable-pool part of ADR 007. A running cancellation retains
+reservations until the parent stops/joins the child and acknowledges, or ownership expires and the
+incarnation is retired. Each attempt now has its own spawned process and isolated atomic JSON result
+file. This avoids shared queue corruption and allows one child to be terminated independently. The
+cost is repeated interpreter/torch startup, to be measured in Phase 5. Temporary files are not durable
+job results; only valid API publication is. Fencing does not imply exactly-once computation or undo
+external side effects. Built-in workloads intentionally have no external effects.
+
 ## ADR 009 — Compare placement under a shared feasible-priority queue
 
 Accepted in Phase 3. FIFO/first-fit, round-robin and resource-aware best-fit vary worker selection

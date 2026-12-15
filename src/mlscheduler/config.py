@@ -15,3 +15,8 @@ class Settings(BaseSettings):
     worker_cpu: int = Field(default=2, ge=1, le=64)
     worker_memory_mb: int = Field(default=1024, ge=64, le=262144)
     worker_concurrency: int = Field(default=2, ge=1, le=64)
+    worker_timeout_seconds: int = Field(default=30, ge=6, le=600)
+    job_lease_seconds: int = Field(default=30, ge=6, le=600)
+    retry_backoff_seconds: float = Field(default=1, ge=0, le=30)
+    heartbeat_interval_seconds: float = Field(default=1, ge=0.1, le=2)
+    execution_timeout_seconds: int = Field(default=120, ge=5, le=3600)

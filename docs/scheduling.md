@@ -1,5 +1,9 @@
 # Phase 3 scheduling contracts
 
+Phase 4 supersedes the previous failure/cancellation boundaries and shared-pool execution model;
+see [current reliability contracts](reliability.md). Placement-policy rules remain unchanged.
+
+
 The control plane implements three deterministic worker-selection policies. Select one with
 `MLS_SCHEDULING_STRATEGY=fifo|round_robin|resource_aware` on the **API**, then recreate the API
 container. `GET /v1/scheduling` reports the active policy and common queue contract. The scheduler

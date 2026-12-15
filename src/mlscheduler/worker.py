@@ -1,11 +1,9 @@
 """Independent worker parent coordinating bounded spawned execution processes."""
 
 import logging
-import multiprocessing
 import os
 import signal
 import socket
-from concurrent.futures import Future, ProcessPoolExecutor
 from threading import Event
 from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
@@ -13,7 +11,7 @@ from uuid import uuid4
 
 from mlscheduler.client import ClusterClient
 from mlscheduler.config import Settings
-from mlscheduler.workloads import execute
+from mlscheduler.execution import JobProcess
 
 
 def observed_rss_mb() -> int:
@@ -65,7 +63,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     settings = Settings()
     client = ClusterClient(settings.api_url, settings.cluster_token)
-    worker_id = str(uuid4())  # Fresh identity on every parent-process restart.
+    worker_id = str(uuid4())
     root = f"/internal/workers/{worker_id}"
     stopping = Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
@@ -77,7 +75,7 @@ def main():
         "memory_mb": min(settings.worker_memory_mb, discover_memory_mb()),
         "max_jobs": settings.worker_concurrency,
     }
-    while True:
+    while not stopping.is_set():
         try:
             client.post("/internal/workers", registration)
             break
@@ -85,60 +83,94 @@ def main():
             if isinstance(exc, HTTPError) and exc.code < 500:
                 raise
             logging.warning("Registration failed: %s", exc)
-            if stopping.wait(1):
-                return
+            stopping.wait(1)
+    if stopping.is_set():
+        return
     logging.info("registered worker=%s capacity=%s", worker_id, registration)
-    # Jobs and pending completion bodies remain here until the API acknowledges them.
-    active: dict[str, tuple[dict, Future, dict | None]] = {}
+    active: dict[str, JobProcess] = {}
+    sequence = 0
+    last_ack = last_heartbeat = 0.0
+    safe_control_seconds = min(settings.job_lease_seconds, settings.worker_timeout_seconds) / 2
     drained = False
-    last_report = 0.0
-    with ProcessPoolExecutor(
-        max_workers=settings.worker_concurrency, mp_context=multiprocessing.get_context("spawn")
-    ) as executor:
+    try:
         while True:
             try:
                 if stopping.is_set() and not drained:
                     client.post(root + "/drain")
                     drained = True
-                for job_id, (job, future, completion) in list(active.items()):
-                    if not future.done():
-                        continue
-                    if completion is None:
-                        try:
-                            completion = {
-                                "assignment_token": job["assignment_token"],
-                                "outcome": "succeeded",
-                                "result": future.result(),
-                            }
-                        except Exception as exc:
-                            completion = {
-                                "assignment_token": job["assignment_token"],
-                                "outcome": "failed",
-                                "error": f"{type(exc).__name__}: {exc}"[:2048],
-                            }
-                        active[job_id] = (job, future, completion)
-                    client.post(root + f"/jobs/{job_id}/complete", completion)
-                    logging.info(
-                        "worker=%s job=%s outcome=%s", worker_id, job_id, completion["outcome"]
+                if monotonic() - last_heartbeat >= settings.heartbeat_interval_seconds:
+                    sequence += 1
+                    sent = monotonic()
+                    reply = client.post(
+                        root + "/heartbeat",
+                        {
+                            "sequence": sequence,
+                            "active_tokens": list(active),
+                            "rss_mb": observed_rss_mb(),
+                        },
                     )
-                    del active[job_id]
+                    # Use request-start time, not response-receipt time, for conservative expiry.
+                    last_ack = last_heartbeat = sent
+                    safe_control_seconds = reply["safe_control_seconds"]
+                    owned = set(reply["owned_tokens"])
+                    for token, task in list(active.items()):
+                        if token not in owned:
+                            task.close()
+                            del active[token]
+                        elif token in reply["cancel_tokens"]:
+                            task.cancel()
+                for token, task in list(active.items()):
+                    task.collect(settings.execution_timeout_seconds)
+                    if task.completion is None:
+                        continue
+                    try:
+                        client.post(root + f"/jobs/{task.job['id']}/complete", task.completion)
+                        logging.info(
+                            "worker=%s job=%s outcome=%s",
+                            worker_id,
+                            task.job["id"],
+                            task.completion["outcome"],
+                        )
+                    except HTTPError as exc:
+                        if exc.code != 409:
+                            raise
+                        # Cancellation/expiry won. Never republish a rejected result.
+                        logging.info("Completion fenced: job=%s", task.job["id"])
+                    task.close()
+                    del active[token]
                 assignments = client.post(root + "/claim")
                 for job in assignments:
-                    if job["id"] not in active:
-                        future = executor.submit(execute, job)
-                        active[job["id"]] = (job, future, None)
-                if monotonic() - last_report >= 1:
-                    client.post(root + "/resources", {"rss_mb": observed_rss_mb()})
-                    last_report = monotonic()
+                    token = job["assignment_token"]
+                    if job["status"] == "cancelling":
+                        if token in active:
+                            active[token].cancel()
+                        else:
+                            client.post(
+                                root + f"/jobs/{job['id']}/complete",
+                                {"assignment_token": token, "outcome": "cancelled"},
+                            )
+                    elif token not in active:
+                        active[token] = JobProcess(job)
                 if drained and not active and not assignments:
                     break
             except HTTPError as exc:
+                if exc.code == 409:
+                    logging.warning(
+                        "Worker incarnation no longer owns execution; stopping children"
+                    )
+                    return
                 if exc.code < 500:
-                    raise  # Ownership/auth/schema errors require intervention, not a tight retry.
+                    raise
                 logging.warning("API temporarily unavailable: %s", exc)
             except (URLError, TimeoutError, OSError) as exc:
-                logging.warning("Control request failed; retaining pending work: %s", exc)
+                logging.warning("Control request failed: %s", exc)
+            if last_ack and monotonic() - last_ack >= safe_control_seconds:
+                logging.warning("No timely heartbeat acknowledgement; stopping children")
+                return
             sleep(settings.poll_interval)
+    finally:
+        for task in active.values():
+            task.close()
     logging.info("worker=%s drained", worker_id)
 
 
