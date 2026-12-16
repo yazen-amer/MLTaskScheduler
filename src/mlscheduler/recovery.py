@@ -83,21 +83,41 @@ def recover(session: Session, settings: Settings | None = None) -> int:
             .execution_options(populate_existing=True)
         )
     )
-    now = database_now(session)
-    count = 0
-    for worker in workers:
-        jobs = list(
+    by_worker = {worker.id: [] for worker in workers}
+    jobs = (
+        list(
             session.scalars(
                 select(Job)
-                .where(Job.worker_id == worker.id, Job.status.in_(ACTIVE))
+                .where(Job.worker_id.in_(by_worker), Job.status.in_(ACTIVE))
                 .order_by(Job.id)
                 .with_for_update()
                 .execution_options(populate_existing=True)
             )
         )
+        if workers
+        else []
+    )
+    for job in jobs:
+        by_worker[job.worker_id].append(job)
+    tokens = [job.assignment_token for job in jobs if job.assignment_token is not None]
+    attempts_by_token = (
+        {
+            attempt.token: attempt
+            for attempt in session.scalars(
+                select(Attempt)
+                .where(Attempt.token.in_(tokens))
+                .execution_options(populate_existing=True)
+            )
+        }
+        if tokens
+        else {}
+    )
+    # Keep the same ownership locks; batch reads remove the per-worker SQL round trips.
+    now = database_now(session)
+    count = 0
+    for worker in workers:
         attempts = [
-            (job, session.get(Attempt, job.assignment_token, populate_existing=True))
-            for job in jobs
+            (job, attempts_by_token.get(job.assignment_token)) for job in by_worker[worker.id]
         ]
         lost = (
             worker.retired

@@ -1,0 +1,78 @@
+name: mlsbench
+x-client: &client
+  MLS_API_URL: http://api:8000
+  MLS_CLUSTER_TOKEN: benchmark-local-cluster-token
+  MLS_POLL_INTERVAL: "0.1"
+  MLS_EXECUTION_START_METHOD: ${MLS_BENCH_START_METHOD:-forkserver}
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: scheduler
+      POSTGRES_PASSWORD: scheduler
+      POSTGRES_DB: scheduler
+    tmpfs: [/var/lib/postgresql/data]
+    mem_limit: 384m
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U scheduler -d scheduler"]
+      interval: 1s
+      retries: 30
+  api:
+    image: mlsbench-api
+    build:
+      context: ..
+      target: runtime
+    environment:
+      <<: *client
+      MLS_DATABASE_URL: postgresql+psycopg://scheduler:scheduler@postgres:5432/scheduler
+      MLS_SCHEDULING_STRATEGY: ${MLS_BENCH_STRATEGY:-fifo}
+    command: [sh, -c, "alembic upgrade head && uvicorn mlscheduler.api:create_app --factory --host 0.0.0.0 --port 8000"]
+    ports: ["127.0.0.1:18000:8000"]
+    volumes:
+      - ../src:/app/src:ro
+    mem_limit: 512m
+    cpus: 1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')"]
+      interval: 1s
+      retries: 30
+  big:
+    image: mlsbench-worker
+    build:
+      context: ..
+      target: worker
+    command: [python, -m, mlscheduler.worker]
+    volumes:
+      - ../src:/app/src:ro
+    environment:
+      <<: *client
+      MLS_WORKER_CPU: "2"
+      MLS_WORKER_MEMORY_MB: "1024"
+      MLS_WORKER_CONCURRENCY: "2"
+      MLS_WORKER_ID: ${MLS_BENCH_BIG_ID}
+    cpus: 2
+    mem_limit: 1536m
+    stop_grace_period: 90s
+    depends_on:
+      api:
+        condition: service_healthy
+  small:
+    image: mlsbench-worker
+    command: [python, -m, mlscheduler.worker]
+    volumes:
+      - ../src:/app/src:ro
+    environment:
+      <<: *client
+      MLS_WORKER_CPU: "1"
+      MLS_WORKER_MEMORY_MB: "512"
+      MLS_WORKER_CONCURRENCY: "1"
+      MLS_WORKER_ID: ${MLS_BENCH_SMALL_ID}
+    cpus: 1
+    mem_limit: 1536m
+    stop_grace_period: 90s
+    depends_on:
+      api:
+        condition: service_healthy

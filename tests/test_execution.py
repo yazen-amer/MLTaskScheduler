@@ -1,6 +1,8 @@
 import multiprocessing
 from time import sleep
 
+import pytest
+
 from mlscheduler.execution import JobProcess
 
 
@@ -20,6 +22,23 @@ def test_running_child_can_be_independently_cancelled():
     finally:
         task.close()
     assert pid not in {p.pid for p in multiprocessing.active_children()}
+
+
+@pytest.mark.skipif(
+    "forkserver" not in multiprocessing.get_all_start_methods(), reason="POSIX only"
+)
+def test_forkserver_children_are_individually_terminable():
+    first = JobProcess({"assignment_token": "one"}, target=stalled_child, start_method="forkserver")
+    second = JobProcess(
+        {"assignment_token": "two"}, target=stalled_child, start_method="forkserver"
+    )
+    try:
+        first.cancel()
+        assert not first.process.is_alive()
+        assert second.process.is_alive()
+    finally:
+        first.close()
+        second.close()
 
 
 def test_worker_stops_its_child_when_heartbeat_ownership_is_rejected(monkeypatch):

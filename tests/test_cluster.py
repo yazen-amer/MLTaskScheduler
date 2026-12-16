@@ -56,13 +56,17 @@ def test_dispatch_claim_and_idempotent_completion(client):
     worker = registration()
     client.post("/internal/workers", json=worker, headers=TOKEN)
     jobs = [client.post("/v1/jobs", json={"kind": "inference"}).json() for _ in range(3)]
-    assert client.post("/internal/dispatch", headers=TOKEN).json() == {"assigned": 2}
+    dispatch_result = client.post("/internal/dispatch", headers=TOKEN).json()
+    assert dispatch_result["assigned"] == 2
+    assert dispatch_result["elapsed_ms"] >= 0
     assert client.get(f"/v1/jobs/{jobs[0]['id']}").json()["status"] == "assigned"
     root = f"/internal/workers/{worker['id']}"
     assignments = client.post(root + "/claim", headers=TOKEN).json()
     assert len(assignments) == 2 and all(j["status"] == "running" for j in assignments)
     assert client.post(root + "/claim", headers=TOKEN).json() == assignments
-    assert client.post("/internal/dispatch", headers=TOKEN).json() == {"assigned": 0}
+    dispatch_result = client.post("/internal/dispatch", headers=TOKEN).json()
+    assert dispatch_result["assigned"] == 0
+    assert dispatch_result["elapsed_ms"] >= 0
     job = assignments[0]
     path = root + f"/jobs/{job['id']}/complete"
     body = {"assignment_token": job["assignment_token"], "outcome": "succeeded", "result": result()}
@@ -81,18 +85,24 @@ def test_dispatch_claim_and_idempotent_completion(client):
         1,
         512,
     )
-    assert client.post("/internal/dispatch", headers=TOKEN).json() == {"assigned": 1}
+    dispatch_result = client.post("/internal/dispatch", headers=TOKEN).json()
+    assert dispatch_result["assigned"] == 1
+    assert dispatch_result["elapsed_ms"] >= 0
 
 
 def test_unschedulable_gpu_and_drained_worker(client):
     worker = registration()
     client.post("/internal/workers", json=worker, headers=TOKEN)
     gpu_job = client.post("/v1/jobs", json={"kind": "inference", "resources": {"gpu": 1}}).json()
-    assert client.post("/internal/dispatch", headers=TOKEN).json() == {"assigned": 0}
+    dispatch_result = client.post("/internal/dispatch", headers=TOKEN).json()
+    assert dispatch_result["assigned"] == 0
+    assert dispatch_result["elapsed_ms"] >= 0
     assert client.get(f"/v1/jobs/{gpu_job['id']}").json()["status"] == "queued"
     client.post(f"/internal/workers/{worker['id']}/drain", headers=TOKEN)
     client.post("/v1/jobs", json={"kind": "inference"})
-    assert client.post("/internal/dispatch", headers=TOKEN).json() == {"assigned": 0}
+    dispatch_result = client.post("/internal/dispatch", headers=TOKEN).json()
+    assert dispatch_result["assigned"] == 0
+    assert dispatch_result["elapsed_ms"] >= 0
 
 
 def test_failure_releases_capacity_and_wrong_owner_rejected(client):

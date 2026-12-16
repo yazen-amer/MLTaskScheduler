@@ -1,0 +1,22 @@
+{
+  "seed": 2026,
+  "description": "Real CPU PyTorch workloads; finite batch experiments, not a synthetic scheduler simulation",
+  "scenarios": {
+    "homogeneous": [
+      {"at":0,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":0},"resources":{"cpu":1,"memory_mb":256}},
+      {"at":0,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":1},"resources":{"cpu":1,"memory_mb":256}},
+      {"at":0,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":2},"resources":{"cpu":1,"memory_mb":256}},
+      {"at":0,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":3},"resources":{"cpu":1,"memory_mb":256}},
+      {"at":0,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":4},"resources":{"cpu":1,"memory_mb":256}},
+      {"at":0,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":5},"resources":{"cpu":1,"memory_mb":256}}
+    ],
+    "mixed": [
+      {"at":0,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":0},"resources":{"cpu":1,"memory_mb":256}},
+      {"at":0.15,"kind":"training","parameters":{"samples":8192,"epochs":30,"seed":1},"resources":{"cpu":1,"memory_mb":256}},
+      {"at":0.3,"kind":"training","parameters":{"samples":8192,"epochs":100,"seed":2},"resources":{"cpu":2,"memory_mb":768}},
+      {"at":0.45,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":3},"resources":{"cpu":2,"memory_mb":768}},
+      {"at":0.6,"kind":"inference","parameters":{"batch_size":1024,"iterations":1000,"seed":4},"resources":{"cpu":1,"memory_mb":256}},
+      {"at":0.75,"kind":"training","parameters":{"samples":8192,"epochs":30,"seed":5},"resources":{"cpu":1,"memory_mb":256}}
+    ]
+  }
+}

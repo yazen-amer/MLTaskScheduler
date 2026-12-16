@@ -11,7 +11,7 @@ from uuid import uuid4
 
 from mlscheduler.client import ClusterClient
 from mlscheduler.config import Settings
-from mlscheduler.execution import JobProcess
+from mlscheduler.execution import JobProcess, prepare_execution
 
 
 def observed_rss_mb() -> int:
@@ -62,8 +62,10 @@ def discover_memory_mb() -> int:
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     settings = Settings()
+    # Broker initialization may be slow. Do it before any lease exists.
+    prepare_execution(settings.execution_start_method)
     client = ClusterClient(settings.api_url, settings.cluster_token)
-    worker_id = str(uuid4())
+    worker_id = str(settings.worker_id or uuid4())
     root = f"/internal/workers/{worker_id}"
     stopping = Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
@@ -150,7 +152,11 @@ def main():
                                 {"assignment_token": token, "outcome": "cancelled"},
                             )
                     elif token not in active:
-                        active[token] = JobProcess(job)
+                        active[token] = (
+                            JobProcess(job)
+                            if settings.execution_start_method == "spawn"
+                            else JobProcess(job, start_method=settings.execution_start_method)
+                        )
                 if drained and not active and not assignments:
                     break
             except HTTPError as exc:

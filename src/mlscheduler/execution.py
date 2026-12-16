@@ -9,6 +9,30 @@ from time import monotonic
 from mlscheduler.workloads import execute
 
 
+def _probe():
+    pass
+
+
+def prepare_execution(start_method: str):
+    """Warm a Linux CPU-only broker before registration starts ownership deadlines."""
+    if start_method == "spawn":
+        return
+    if start_method != "forkserver" or start_method not in multiprocessing.get_all_start_methods():
+        raise ValueError("forkserver is supported only on compatible POSIX CPU workers")
+    multiprocessing.set_forkserver_preload(["torch", "mlscheduler.execution"])
+    process = multiprocessing.get_context(start_method).Process(target=_probe)
+    process.start()
+    process.join(timeout=120)
+    if process.is_alive():
+        process.kill()
+        process.join()
+        raise TimeoutError("CPU forkserver did not initialize")
+    code = process.exitcode
+    process.close()
+    if code != 0:
+        raise RuntimeError(f"CPU forkserver probe failed: {code}")
+
+
 def execute_to_file(payload: dict, result_path: str):
     body = {"assignment_token": payload["assignment_token"]}
     try:
@@ -26,12 +50,12 @@ def execute_to_file(payload: dict, result_path: str):
 
 
 class JobProcess:
-    def __init__(self, job: dict, target=execute_to_file):
+    def __init__(self, job: dict, target=execute_to_file, start_method="spawn"):
         self.job = job
         self.completion: dict | None = None
         self.directory = tempfile.TemporaryDirectory(prefix="mls-attempt-")
         self.result_path = Path(self.directory.name) / "result.json"
-        self.process = multiprocessing.get_context("spawn").Process(
+        self.process = multiprocessing.get_context(start_method).Process(
             target=target, args=(job, str(self.result_path)), daemon=True
         )
         self.started = monotonic()

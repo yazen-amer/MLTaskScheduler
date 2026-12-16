@@ -1,6 +1,7 @@
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from hmac import compare_digest
+from time import perf_counter
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response
@@ -14,6 +15,7 @@ from mlscheduler.config import Settings
 from mlscheduler.db import make_engine, make_session_factory
 from mlscheduler.errors import MissingWorker
 from mlscheduler.models import Attempt, JobStatus, Worker
+from mlscheduler.policies import Strategy
 from mlscheduler.schemas import (
     Assignment,
     AttemptView,
@@ -136,8 +138,10 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
         return cluster.register_worker(session, body, settings)
 
     @app.post("/internal/dispatch", dependencies=internal)
-    def dispatch(session: Session = Depends(session_dependency)):
-        return {"assigned": cluster.dispatch(session, settings.scheduling_strategy, settings)}
+    def dispatch(strategy: Strategy | None = None, session: Session = Depends(session_dependency)):
+        start = perf_counter()
+        assigned = cluster.dispatch(session, strategy or settings.scheduling_strategy, settings)
+        return {"assigned": assigned, "elapsed_ms": (perf_counter() - start) * 1000}
 
     @app.post("/internal/recover", dependencies=internal)
     def recover(session: Session = Depends(session_dependency)):
