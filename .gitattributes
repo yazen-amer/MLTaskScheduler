@@ -1,0 +1,4 @@
+# Preserve measured artifact bytes, including hashes that refer to other raw artifacts.
+benchmarks/results/phase-5-*.json -text whitespace=cr-at-eol
+# Matplotlib SVG path data contains harmless trailing spaces.
+benchmarks/results/phase-5-*.svg -whitespace

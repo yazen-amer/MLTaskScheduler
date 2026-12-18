@@ -1,4 +1,49 @@
-# Initial placement-decision baseline
+# Phase 5 lab
+
+Run from the repository root with Docker Desktop Linux containers. Finish builds/tests
+first. Do not run inference-server benchmarks at the same time. All result paths below
+are new paths; retain previous observations, including unfavorable or failed trials.
+
+```powershell
+docker compose -f benchmarks/compose.yaml -p mlsbench build api big
+python benchmarks/cluster.py --output benchmarks/results/repeat-cluster.json
+```
+
+The driver owns only the guarded `mlsbench` project. It starts/cleans that project,
+uses the normal API/real workers, and never resets the development database. Defaults
+are three repetitions of both scenarios/all three policies plus three worker-kill trials.
+It writes after each trial and stops with diagnostics on failure. The optional forkserver
+backend is consistent across policies. Worker UUID prefixes make first-fit order reproducible;
+the optional explicit UUID is a lab hook, not a production identity-reuse recommendation.
+
+For isolated controls (run separately):
+
+```powershell
+$benchRoot = (Resolve-Path benchmarks).Path
+docker compose -f benchmarks/compose.yaml -p mlsbench up -d --wait postgres
+docker compose -f benchmarks/compose.yaml -p mlsbench run --rm --no-deps --entrypoint python -v "${benchRoot}:/bench" api /bench/control.py --output /bench/results/repeat-control.json
+docker compose -f benchmarks/compose.yaml -p mlsbench run --rm --no-deps --entrypoint python -v "${benchRoot}:/bench" big /bench/startup.py --output /bench/results/repeat-startup.json
+docker compose -f benchmarks/compose.yaml -p mlsbench down
+```
+
+Unset lab UUID warnings during builds/one-off controls are expected; the cluster driver
+sets fresh UUIDs for actual workers. No development services need to be stopped or reset.
+`resume_faults.py` records the specific interruption in the published experiment and finishes
+fault trials 1/2 in a new artifact after verifying unchanged production source hashes. The
+original matrix remains untouched. It is not a general automatic crash-resume mechanism.
+Controls use an isolated schema or no database, respectively. The reference recovery
+function is a frozen Phase 4 comparator, never imported by application code.
+
+`analyze.py` renders the recorded `phase-5-*` artifacts into Markdown/SVG using Matplotlib
+(rendered with 3.11.2). Rendering is optional and separate from runtime dependencies.
+See [the report](../docs/verification/phase-5.md) for clock boundaries, hardware,
+warmup/reuse controls and limitations. Full observations stay in `results/`.
+
+## Historical Phase 3 selection baseline
+
+The original baseline below describes Phase 3; the Phase 5 lab above supersedes its future-work note.
+
+### Initial placement-decision baseline
 
 Run `uv run python benchmarks/placement.py`. Defaults: fixed seed 2026, 4/16/64 worker snapshots,
 2,000 calls per trial, five trials per policy/configuration, 100 warmup calls, rotated policy order.

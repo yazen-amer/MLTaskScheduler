@@ -14,6 +14,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Use a new output path; prior observations are never overwritten")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     evidence = {
         "scope": "dedicated real CPU children, no DB/HTTP; same two payloads per trial",
         "python": platform.python_version(),

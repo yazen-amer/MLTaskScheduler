@@ -2,14 +2,16 @@
 
 ## Resume here
 
-Phases 1-4 are implemented and verified. STOP: Phase 5 needs explicit user approval.
-The user approved Phase 4 on December 14, 2026 (America/New_York).
-Repository: https://github.com/yazen-amer/MLTaskScheduler (private); main tracks origin/main.
-No Phase 5 benchmarking/optimization or Phase 6/7 work has been started.
+Phases 1-5 are implemented and verified. STOP before Phase 6 until separately approved.
+The user approved Phase 5 on December 15, 2026 (America/New_York), for both projects' next phases.
+Repository: https://github.com/yazen-amer/MLTaskScheduler (public when checked December 15);
+main tracks origin/main. Repository visibility was not changed by this phase.
+Phase 5 benchmarking/optimization is documented below; no Phase 6/7 work has started.
 
 Read README.md, docs/reliability.md, docs/scheduling.md and docs/decisions.md. Historical execution
 and architecture documents are marked with links to superseding contracts. The user studies each
-phase for 60-90 minutes. Provide feedback on their explanations; do not implement all phases at once.
+phase at a flexible pace (roughly one to two hours when convenient). Provide feedback on their
+explanations; use understanding rather than elapsed study time and do not implement all phases at once.
 
 ## Completed work by phase
 
@@ -20,6 +22,8 @@ phase for 60-90 minutes. Provide feedback on their explanations; do not implemen
 4. Recovery: durable attempts/leases, sequenced heartbeats, incarnation retirement, bounded retries
    with backoff, stale-result fencing, durable report receipts, submission idempotency, acknowledged
    cancellation, individually terminable children, real pause/kill fault injection and lesson.
+5. Measurement: repeated policy and recovery experiments, isolated SQL/startup controls,
+   batched recovery reads, optional CPU forkserver, raw results, tables/chart and learning material.
 
 ## Current architecture
 
@@ -39,9 +43,10 @@ phase for 60-90 minutes. Provide feedback on their explanations; do not implemen
   allow identical request replay across attempt changes without another resource release.
 - Cancellation: queued/assigned -> cancelled immediately; running -> cancelling until the child is
   stopped/joined and acknowledged, or expiry finalizes cancellation and retires the old incarnation.
-- Dedicated spawned processes replace the reusable pool for independent termination. Each child
-  writes isolated atomic JSON under a temporary directory; no shared result queue. Import/startup
-  repeats per attempt, a Phase 5 measurement target. Only API-published results are durable.
+- Dedicated children replace the reusable pool for independent termination. Spawn is default;
+  optional Linux CPU forkserver preloads imports before registration. Each child writes isolated
+  atomic JSON under a temporary directory; no shared result queue. Phase 5 measures startup
+  separately, including broker preparation. Only API-published results are durable.
 - Optional Idempotency-Key (ASCII, 1-128 chars) plus canonical normalized request hash and a DB unique
   constraint deduplicates concurrent submissions. Keys are global to the local API and retained.
 - No exactly-once execution guarantee: old/replacement computation may overlap. Fencing protects
@@ -104,9 +109,23 @@ Read docs/verification/phase-4.md and the two phase-4 JSON files beside it.
   Use git log for genuine commits. The personal website repository is separate; no website edits
   were part of Phase 4.
 
-## Next phase objectives: Phase 5, only after explicit approval
+## Phase 5 approved and completed
 
-1. Define workload manifests, arrivals, hardware/resource controls, warmups and multiple independent trials.
+Approved December 15, 2026 by the request to continue both projects. Source milestone efba7ed.
+See docs/verification/phase-5.md and benchmarks/results/phase-5-summary.md for actual repeated
+measurements, provenance and limitations. Docker tests: 69 passed, existing deprecation warning.
+Recovery now batches reads while keeping worker locks; spawn remains default and forkserver is
+an opt-in CPU/Linux path used consistently by the final policy matrix. Startup cost is reported.
+Lessons and separate answers are in docs/lessons/phase-5*.md. Stop before Phase 6 pending approval.
+Finalized December 17. All 18 policy trials completed (108/108 jobs succeeded). Recovery has two
+valid kill-to-success observations; further attempts retain a Docker engine setup error and a
+warmup timeout across a host pause. Do not present three successful recovery timings. See the
+verification report and all resumed/abandoned artifacts. Earlier runner cleanup was stopped
+before the final single runner; lab containers were removed without touching development data.
+
+The following objectives are retained as the Phase 5 scope:
+
+1. Define workload manifests, arrivals, hardware/resource controls, warmups and repeated trials.
 2. Measure throughput, completion latency, queue wait p50/p95, full dispatch decision latency,
    observed utilization, completion rates and recovery timing under consistent conditions.
 3. Compare all policies fairly and include dedicated-child startup cost and centralized DB locking.
@@ -115,4 +134,15 @@ Read docs/verification/phase-4.md and the two phase-4 JSON files beside it.
 6. Test, review, document, create genuine commits, provide the Phase 5 study material and stop.
 
 Ask the user to explain why an expired but mathematically correct result must be rejected, and why
-cancellation requires both database intent and process handling. Phase 5 is explicitly unapproved.
+cancellation requires both database intent and process handling. Also ask why fewer SQL calls
+do not establish the same proportional improvement in end-to-end scheduler throughput.
+
+## Next gate: Phase 6
+
+Only after approval: improve structured logs/observability, add useful Prometheus metrics,
+configure PostgreSQL/integration verification in GitHub Actions, review configuration/security
+and reproducible setup. Do not begin Phase 7 or invent a production-readiness claim.
+
+The Phase 5 lab is separate and cleaned up after measurements. Existing development API/DB
+were preserved; rebuild the normal Compose services before expecting Phase 5 API/worker changes
+there. Workers/scheduler remain stopped. Never reset that database to reproduce the lab.

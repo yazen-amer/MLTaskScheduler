@@ -26,6 +26,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Use a new output path; prior observations are never overwritten")
     admin = create_engine(os.environ["MLS_DATABASE_URL"])
     schema = "bench_" + uuid4().hex
     with admin.begin() as connection:

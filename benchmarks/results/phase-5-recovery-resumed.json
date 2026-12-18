@@ -1,0 +1,238 @@
+{
+  "scope": "remaining two fresh-cluster worker-kill trials after process interruption",
+  "resumed_utc": "2026-12-16T22:37:17.574624+00:00",
+  "base_artifact": "phase-5-cluster.json",
+  "base_sha256": "a543ae3dc020e86ad01893017d674f44b3d1790af0e5c17b3cf9bc47b7c61081",
+  "source_sha256": {
+    "src\\mlscheduler\\__init__.py": "9b9e36370cbd3288af6857320ec906bfe790cbf03801fd85b584bbf626b2226c",
+    "src\\mlscheduler\\api.py": "8c4822f42bdd583750e83ba3f8a0dd0dfad3f94c55e27d6920aeee73bfab02d5",
+    "src\\mlscheduler\\client.py": "2c208b56bde78ce8f9d72b4c0fce748316347fbf6d7fefdbc916901d661d06d3",
+    "src\\mlscheduler\\clock.py": "a3db3536834746f9ff70d31d0787917b15be7c74af61bffbd5a5001ebd9eb34a",
+    "src\\mlscheduler\\cluster.py": "237aaa9f317b925eed5c8a071509fdeb11fd33b8681038601204dd2602c0730a",
+    "src\\mlscheduler\\config.py": "f9efcf9c4981e6d05d21dd93b2dff8f07e9f92dcae85ba256029c8ad13331eb1",
+    "src\\mlscheduler\\db.py": "cd1bef3d24cfdb43f52616f3b4df1a3a1fbb572252c793fab31a3e4f97f8f744",
+    "src\\mlscheduler\\errors.py": "dc19ea0fe7dcf77ac47a906c685c3518c10de40d198097e60a069fe71e56f34a",
+    "src\\mlscheduler\\execution.py": "8753db8ce8b29fb7cff27fe5cdb68a750b0ee4b32e8dbba212738028a14ed9a7",
+    "src\\mlscheduler\\models.py": "ec21bb4768dcd75b3c682c86ef334a534f3905eaa18c56ca8e6bd51cde1fed20",
+    "src\\mlscheduler\\policies.py": "7d4f23a8cd94b5e59f671c24634c3b0bd9557a115c9c9a51929810f6b77b7cc6",
+    "src\\mlscheduler\\recovery.py": "b6bcef3a7dbfa29f21759d6e610e45f81774be131ff1748f53c632f2cb6743d2",
+    "src\\mlscheduler\\scheduler.py": "047357c842a4b7d22cc2b83392a33745d40658688b6741a27132e32eebd5558e",
+    "src\\mlscheduler\\schemas.py": "9552121fd4b9cd4c6c43905aff996a3d0cd561e7fb0d28727df16312fd330815",
+    "src\\mlscheduler\\service.py": "63dd67dba5cb70a70efe5b262c4c429569cf822de13d8de7445038878edd5724",
+    "src\\mlscheduler\\worker.py": "04fc5ee3d88bb80ac6d453b10f889644ee6911909b302a5913947ee34d01f195",
+    "src\\mlscheduler\\workloads.py": "25206f5f820467cfa1ece8465cdd4a4bc414ddad086ae78b15deef39de73e0fa"
+  },
+  "interrupted_lab_snapshot": {
+    "note": "Unmeasured interrupted setup; not counted as a completed trial",
+    "jobs": [
+      {
+        "id": "f927f549-d46b-46ce-bb7d-cc8f7fe8e380",
+        "kind": "inference",
+        "status": "succeeded",
+        "parameters": {
+          "batch_size": 32,
+          "iterations": 10,
+          "seed": 7
+        },
+        "cpu": 2,
+        "memory_mb": 256,
+        "gpu": 0,
+        "priority": 0,
+        "created_at": "2026-12-16T01:54:26.913242Z",
+        "updated_at": "2026-12-16T01:54:43.992667Z",
+        "version": 4,
+        "error": null,
+        "worker_id": "10000000-ab6f-4d24-9f7f-145e02046407",
+        "assigned_at": "2026-12-16T01:54:27.277518Z",
+        "started_at": "2026-12-16T01:54:27.547755Z",
+        "finished_at": "2026-12-16T01:54:43.992667Z",
+        "result": {
+          "workload": "inference",
+          "device": "cpu",
+          "hostname": "c7729d058a9d",
+          "pid": 10,
+          "torch_version": "2.14.0+cpu",
+          "duration_seconds": 0.16388655400078278,
+          "execution_started_unix": 1797386083.5795126,
+          "execution_finished_unix": 1797386083.7434008,
+          "initial_loss": null,
+          "final_loss": null,
+          "checksum": -18.98450469970703
+        },
+        "max_attempts": 3,
+        "attempt_count": 1,
+        "next_eligible_at": null
+      },
+      {
+        "id": "6667bb27-b106-4d91-a1db-30fbaf45fdf0",
+        "kind": "inference",
+        "status": "succeeded",
+        "parameters": {
+          "batch_size": 32,
+          "iterations": 10,
+          "seed": 8
+        },
+        "cpu": 1,
+        "memory_mb": 256,
+        "gpu": 0,
+        "priority": 0,
+        "created_at": "2026-12-16T01:54:27.061065Z",
+        "updated_at": "2026-12-16T01:54:44.027448Z",
+        "version": 4,
+        "error": null,
+        "worker_id": "20000000-abc9-498e-94a9-6af9163bf27e",
+        "assigned_at": "2026-12-16T01:54:27.277518Z",
+        "started_at": "2026-12-16T01:54:27.550110Z",
+        "finished_at": "2026-12-16T01:54:44.027448Z",
+        "result": {
+          "workload": "inference",
+          "device": "cpu",
+          "hostname": "2acd785f5e42",
+          "pid": 10,
+          "torch_version": "2.14.0+cpu",
+          "duration_seconds": 0.16390892999879725,
+          "execution_started_unix": 1797386083.5795097,
+          "execution_finished_unix": 1797386083.7434196,
+          "initial_loss": null,
+          "final_loss": null,
+          "checksum": -18.8175048828125
+        },
+        "max_attempts": 3,
+        "attempt_count": 1,
+        "next_eligible_at": null
+      },
+      {
+        "id": "65293eeb-7184-4a79-b33c-dbe8dbdc5ca3",
+        "kind": "training",
+        "status": "succeeded",
+        "parameters": {
+          "samples": 8192,
+          "epochs": 100,
+          "seed": 101
+        },
+        "cpu": 1,
+        "memory_mb": 256,
+        "gpu": 0,
+        "priority": 0,
+        "created_at": "2026-12-16T01:54:45.052463Z",
+        "updated_at": "2026-12-16T01:54:55.818802Z",
+        "version": 4,
+        "error": null,
+        "worker_id": "10000000-ab6f-4d24-9f7f-145e02046407",
+        "assigned_at": "2026-12-16T01:54:45.091552Z",
+        "started_at": "2026-12-16T01:54:45.204971Z",
+        "finished_at": "2026-12-16T01:54:55.818802Z",
+        "result": {
+          "workload": "training",
+          "device": "cpu",
+          "hostname": "c7729d058a9d",
+          "pid": 13,
+          "torch_version": "2.14.0+cpu",
+          "duration_seconds": 2.012203987000248,
+          "execution_started_unix": 1797386093.641502,
+          "execution_finished_unix": 1797386095.6537077,
+          "initial_loss": 2.101839542388916,
+          "final_loss": 1.5453797578811646,
+          "checksum": null
+        },
+        "max_attempts": 3,
+        "attempt_count": 1,
+        "next_eligible_at": null
+      }
+    ],
+    "workers": [
+      {
+        "id": "10000000-ab6f-4d24-9f7f-145e02046407",
+        "name": "c7729d058a9d",
+        "cpu": 2,
+        "memory_mb": 1024,
+        "max_jobs": 2,
+        "accepting": true,
+        "reserved_cpu": 0,
+        "reserved_memory_mb": 0,
+        "reserved_jobs": 0,
+        "reported_rss_mb": 325,
+        "registered_at": "2026-12-16T01:54:24.171324Z",
+        "last_report_at": "2026-12-16T02:04:09.580466Z",
+        "last_heartbeat_at": "2026-12-16T02:04:09.580466Z",
+        "expires_at": "2026-12-16T02:04:39.580466Z",
+        "retired": false,
+        "heartbeat_sequence": 564
+      },
+      {
+        "id": "20000000-abc9-498e-94a9-6af9163bf27e",
+        "name": "2acd785f5e42",
+        "cpu": 1,
+        "memory_mb": 512,
+        "max_jobs": 1,
+        "accepting": true,
+        "reserved_cpu": 0,
+        "reserved_memory_mb": 0,
+        "reserved_jobs": 0,
+        "reported_rss_mb": 324,
+        "registered_at": "2026-12-16T01:54:24.171322Z",
+        "last_report_at": "2026-12-16T02:04:09.777580Z",
+        "last_heartbeat_at": "2026-12-16T02:04:09.777580Z",
+        "expires_at": "2026-12-16T02:04:39.777580Z",
+        "retired": false,
+        "heartbeat_sequence": 564
+      }
+    ],
+    "attempts": {
+      "f927f549-d46b-46ce-bb7d-cc8f7fe8e380": [
+        {
+          "number": 1,
+          "worker_id": "10000000-ab6f-4d24-9f7f-145e02046407",
+          "status": "succeeded",
+          "assigned_at": "2026-12-16T01:54:27.277518Z",
+          "started_at": "2026-12-16T01:54:27.547755Z",
+          "finished_at": "2026-12-16T01:54:43.992667Z",
+          "lease_expires_at": "2026-12-16T01:55:13.814184Z",
+          "error": null
+        }
+      ],
+      "6667bb27-b106-4d91-a1db-30fbaf45fdf0": [
+        {
+          "number": 1,
+          "worker_id": "20000000-abc9-498e-94a9-6af9163bf27e",
+          "status": "succeeded",
+          "assigned_at": "2026-12-16T01:54:27.277518Z",
+          "started_at": "2026-12-16T01:54:27.550110Z",
+          "finished_at": "2026-12-16T01:54:44.027448Z",
+          "lease_expires_at": "2026-12-16T01:55:13.773919Z",
+          "error": null
+        }
+      ],
+      "65293eeb-7184-4a79-b33c-dbe8dbdc5ca3": [
+        {
+          "number": 1,
+          "worker_id": "10000000-ab6f-4d24-9f7f-145e02046407",
+          "status": "succeeded",
+          "assigned_at": "2026-12-16T01:54:45.091552Z",
+          "started_at": "2026-12-16T01:54:45.204971Z",
+          "finished_at": "2026-12-16T01:54:55.818802Z",
+          "lease_expires_at": "2026-12-16T01:55:25.571703Z",
+          "error": null
+        }
+      ]
+    },
+    "logs": "api-1  | INFO:     127.0.0.1:41034 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:41060 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:41066 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:41076 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:41098 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:41114 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:41122 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:43436 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:43458 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:43460 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:43468 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:43470 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:43486 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:43490 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:43506 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:49780 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:49792 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:49796 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:49802 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:49806 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:49824 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:49832 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:58666 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:58680 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:58690 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:58694 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:58700 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:58710 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:58742 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:35924 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:35932 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:35934 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:35952 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:35956 - \"GET /health/ready HTTP/1.1\" 200 OK\napi-1  | INFO:     172.21.0.1:43896 - \"GET /v1/jobs?limit=200 HTTP/1.1\" 200 OK\napi-1  | INFO:     172.21.0.1:43912 - \"GET /v1/workers HTTP/1.1\" 200 OK\napi-1  | INFO:     172.21.0.1:43920 - \"GET /v1/jobs/f927f549-d46b-46ce-bb7d-cc8f7fe8e380/attempts HTTP/1.1\" 200 OK\napi-1  | INFO:     172.21.0.1:43924 - \"GET /v1/jobs/6667bb27-b106-4d91-a1db-30fbaf45fdf0/attempts HTTP/1.1\" 200 OK\napi-1  | INFO:     172.21.0.1:43938 - \"GET /v1/jobs/65293eeb-7184-4a79-b33c-dbe8dbdc5ca3/attempts HTTP/1.1\" 200 OK\napi-1  | INFO:     127.0.0.1:35970 - \"GET /health/ready HTTP/1.1\" 200 OK\npostgres-1  | \npostgres-1  | Success. You can now start the database server using:\npostgres-1  | \npostgres-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start\npostgres-1  | \npostgres-1  | waiting for server to start....2026-12-16 01:53:35.710 UTC [64] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\npostgres-1  | 2026-12-16 01:53:35.725 UTC [64] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\npostgres-1  | 2026-12-16 01:53:35.738 UTC [67] LOG:  database system was shut down at 2026-12-16 01:53:35 UTC\npostgres-1  | 2026-12-16 01:53:35.759 UTC [64] LOG:  database system is ready to accept connections\npostgres-1  |  done\npostgres-1  | server started\npostgres-1  | CREATE DATABASE\npostgres-1  | \npostgres-1  | \npostgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\npostgres-1  | \npostgres-1  | waiting for server to shut down...2026-12-16 01:53:36.246 UTC [64] LOG:  received fast shutdown request\npostgres-1  | 2026-12-16 01:53:36.246 UTC [64] LOG:  aborting any active transactions\npostgres-1  | .2026-12-16 01:53:36.249 UTC [64] LOG:  background worker \"logical replication launcher\" (PID 70) exited with exit code 1\npostgres-1  | 2026-12-16 01:53:36.250 UTC [65] LOG:  shutting down\npostgres-1  | 2026-12-16 01:53:36.251 UTC [65] LOG:  checkpoint starting: shutdown immediate\nsmall-1     | /app/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\nsmall-1     |   cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nsmall-1     | 2026-12-16 01:54:24,355 INFO registered worker=20000000-abc9-498e-94a9-6af9163bf27e capacity={'id': '20000000-abc9-498e-94a9-6af9163bf27e', 'name': '2acd785f5e42', 'cpu': 1, 'memory_mb': 512, 'max_jobs': 1}\nsmall-1     | 2026-12-16 01:54:44,049 INFO worker=20000000-abc9-498e-94a9-6af9163bf27e job=6667bb27-b106-4d91-a1db-30fbaf45fdf0 outcome=succeeded\nsmall-1     | 2026-12-16 02:08:05,437 WARNING Worker incarnation no longer owns execution; stopping children\npostgres-1  | 2026-12-16 01:53:36.282 UTC [65] LOG:  checkpoint complete: wrote 934 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.030 s, sync=0.002 s, total=0.032 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4329 kB, estimate=4329 kB; lsn=0/193BDE8, redo lsn=0/193BDE8\npostgres-1  | 2026-12-16 01:53:36.327 UTC [64] LOG:  database system is shut down\npostgres-1  |  done\npostgres-1  | server stopped\npostgres-1  | \npostgres-1  | PostgreSQL init process complete; ready for start up.\npostgres-1  | \npostgres-1  | 2026-12-16 01:53:36.419 UTC [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\npostgres-1  | 2026-12-16 01:53:36.433 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\npostgres-1  | 2026-12-16 01:53:36.443 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\npostgres-1  | 2026-12-16 01:53:36.459 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\npostgres-1  | 2026-12-16 01:53:36.471 UTC [80] LOG:  database system was shut down at 2026-12-16 01:53:36 UTC\npostgres-1  | 2026-12-16 01:53:36.497 UTC [1] LOG:  database system is ready to accept connections\npostgres-1  | 2026-12-16 01:58:36.415 UTC [78] LOG:  checkpoint starting: time\npostgres-1  | 2026-12-16 01:58:53.074 UTC [78] LOG:  checkpoint complete: wrote 169 buffers (1.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=16.649 s, sync=0.002 s, total=16.662 s; sync files=81, longest=0.001 s, average=0.001 s; distance=1258 kB, estimate=1258 kB; lsn=0/1A81960, redo lsn=0/1A769B0\npostgres-1  | 2026-12-16 02:03:36.044 UTC [78] LOG:  checkpoint starting: time\npostgres-1  | 2026-12-16 02:03:36.389 UTC [78] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.340 s, sync=0.001 s, total=0.348 s; sync files=3, longest=0.001 s, average=0.001 s; distance=633 kB, estimate=1196 kB; lsn=0/1B18A78, redo lsn=0/1B14FB0\npostgres-1  | 2026-12-16 02:12:29.959 UTC [78] LOG:  checkpoint starting: time\npostgres-1  | 2026-12-16 02:12:30.802 UTC [78] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.837 s, sync=0.001 s, total=0.849 s; sync files=6, longest=0.001 s, average=0.001 s; distance=105 kB, estimate=1087 kB; lsn=0/1B2F798, redo lsn=0/1B2F740\nbig-1       | /app/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:368: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:84.)\nbig-1       |   cpu = _conversion_method_template(device=torch.device(\"cpu\"))\nbig-1       | 2026-12-16 01:54:24,356 INFO registered worker=10000000-ab6f-4d24-9f7f-145e02046407 capacity={'id': '10000000-ab6f-4d24-9f7f-145e02046407', 'name': 'c7729d058a9d', 'cpu': 2, 'memory_mb': 1024, 'max_jobs': 2}\nbig-1       | 2026-12-16 01:54:44,015 INFO worker=10000000-ab6f-4d24-9f7f-145e02046407 job=f927f549-d46b-46ce-bb7d-cc8f7fe8e380 outcome=succeeded\nbig-1       | 2026-12-16 01:54:55,826 INFO worker=10000000-ab6f-4d24-9f7f-145e02046407 job=65293eeb-7184-4a79-b33c-dbe8dbdc5ca3 outcome=succeeded\nbig-1       | 2026-12-16 02:08:05,392 WARNING Worker incarnation no longer owns execution; stopping children\n"
+  },
+  "trials": [
+    {
+      "policy": "fifo",
+      "scenario": "worker_kill",
+      "trial": 1,
+      "worker_ids": {
+        "big": "10000000-1162-45a3-9556-c52db3c4a984",
+        "small": "20000000-1534-4c27-9622-963ffbab2315"
+      },
+      "cluster_reused": false,
+      "execution_start_method": "forkserver",
+      "status": "error",
+      "error": "RuntimeError(' Network mlsbench_default Creating \\n Network mlsbench_default Creating \\n Network mlsbench_default Created \\n Network mlsbench_default Created \\n Container mlsbench-postgres-1 Creating \\n Container mlsbench-postgres-1 Created \\n Container mlsbench-api-1 Creating \\n Container mlsbench-api-1 Created \\n Container mlsbench-small-1 Creating \\n Container mlsbench-big-1 Creating \\n Container mlsbench-big-1 Created \\n Container mlsbench-small-1 Created \\n Container mlsbench-postgres-1 Starting \\n Container mlsbench-postgres-1 Started \\n Container mlsbench-postgres-1 Waiting \\n Container mlsbench-postgres-1 Healthy \\n Container mlsbench-api-1 Starting \\n Container mlsbench-api-1 Started \\n Container mlsbench-api-1 Waiting \\n Container mlsbench-api-1 Waiting \\n Container mlsbench-api-1 Error dependency api failed to start\\n Container mlsbench-api-1 Error dependency api failed to start\\ndependency failed to start: request returned 500 Internal Server Error for API route and version http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.56/containers/ef4a7d63f406ba6d6e75b8f1bbab9200c5e7a2164f20a08d66f5f0e5f54a7c16/json, check if the server supports the requested API version\\n')",
+      "diagnostic_log_tail": "api-1  | INFO:     Started server process [33]\napi-1  | INFO:     Waiting for application startup.\napi-1  | INFO:     Application startup complete.\napi-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\napi-1  | INFO:     127.0.0.1:55752 - \"GET /health/ready HTTP/1.1\" 200 OK\npostgres-1  | \npostgres-1  | waiting for server to start....2026-12-16 22:39:03.813 UTC [64] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\npostgres-1  | 2026-12-16 22:39:03.822 UTC [64] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\npostgres-1  | 2026-12-16 22:39:03.829 UTC [67] LOG:  database system was shut down at 2026-12-16 22:39:03 UTC\npostgres-1  | 2026-12-16 22:39:03.837 UTC [64] LOG:  database system is ready to accept connections\npostgres-1  |  done\npostgres-1  | server started\npostgres-1  | CREATE DATABASE\npostgres-1  | \npostgres-1  | \npostgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*\npostgres-1  | \npostgres-1  | waiting for server to shut down...2026-12-16 22:39:04.211 UTC [64] LOG:  received fast shutdown request\npostgres-1  | .2026-12-16 22:39:04.211 UTC [64] LOG:  aborting any active transactions\npostgres-1  | 2026-12-16 22:39:04.214 UTC [64] LOG:  background worker \"logical replication launcher\" (PID 70) exited with exit code 1\npostgres-1  | 2026-12-16 22:39:04.215 UTC [65] LOG:  shutting down\npostgres-1  | 2026-12-16 22:39:04.215 UTC [65] LOG:  checkpoint starting: shutdown immediate\npostgres-1  | 2026-12-16 22:39:04.260 UTC [65] LOG:  checkpoint complete: wrote 934 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.044 s, sync=0.002 s, total=0.045 s; sync files=301, longest=0.001 s, average=0.001 s; distance=4329 kB, estimate=4329 kB; lsn=0/193BDE8, redo lsn=0/193BDE8\npostgres-1  | 2026-12-16 22:39:04.285 UTC [64] LOG:  database system is shut down\npostgres-1  |  done\npostgres-1  | server stopped\npostgres-1  | \npostgres-1  | PostgreSQL init process complete; ready for start up.\npostgres-1  | \npostgres-1  | 2026-12-16 22:39:04.361 UTC [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit\npostgres-1  | 2026-12-16 22:39:04.383 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432\npostgres-1  | 2026-12-16 22:39:04.393 UTC [1] LOG:  listening on IPv6 address \"::\", port 5432\npostgres-1  | 2026-12-16 22:39:04.404 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"\npostgres-1  | 2026-12-16 22:39:04.409 UTC [80] LOG:  database system was shut down at 2026-12-16 22:39:04 UTC\npostgres-1  | 2026-12-16 22:39:04.418 UTC [1] LOG:  database system is ready to accept connections\n",
+      "resumed_session": true
+    }
+  ]
+}

@@ -120,3 +120,23 @@ release capacity once. An in-memory map prevents the live parent from starting t
 twice. These mechanisms do not survive parent loss. Heartbeat expiry, lease renewal, retry attempts,
 crash recovery, submission idempotency, and running cancellation remain Phase 4. A fresh UUID per
 parent restart avoids blindly adopting an old registration; stale rows currently require intervention.
+
+## ADR 009 — Batch recovery reads while preserving ownership locks
+
+Accepted in Phase 5. The frozen Phase 4 idle recovery path issues one active-job query per
+historical worker. At 128 idle workers, the quiet control records 130 SQL statements; the
+candidate records three. Read active jobs and attempts together after taking the existing
+ordered worker locks, then group by worker and run the same reconciliation rules. Do not skip
+retired workers: inconsistent active ownership still needs repair. This reduces round trips,
+not the worker scan or global locking. It is not a proportional end-to-end throughput claim.
+
+## ADR 010 — Keep spawn default; offer measured CPU forkserver startup
+
+Accepted in Phase 5. A real spawn pilot found initialization taking much longer than short
+PyTorch computations. Add opt-in `MLS_EXECUTION_START_METHOD=forkserver` for the verified Linux
+CPU image. Preload imports and probe the broker before worker registration. Preserve a dedicated
+killable process for every attempt; do no model computation in the broker. Separate preparation
+cost from per-attempt measurements and use the same backend for every policy in the final matrix.
+Windows/other library stacks/GPU execution are not validated. Import side effects, broker failure
+and resident memory remain concerns; portable spawn stays default. A reusable pool or direct
+fork from the active parent would change cancellation/state-isolation assumptions and is deferred.

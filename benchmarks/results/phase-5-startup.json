@@ -1,0 +1,299 @@
+{
+  "scope": "dedicated real CPU children, no DB/HTTP; same two payloads per trial",
+  "python": "3.12.16",
+  "order": [
+    "spawn",
+    "forkserver"
+  ],
+  "limitations": "sequential method blocks; OS cache/order not randomized; no production SLO",
+  "methods": [
+    {
+      "method": "spawn",
+      "worker_preparation_seconds": 1.0320000001229346e-06,
+      "trials": [
+        {
+          "trial": 0,
+          "pair_wall_seconds": 26.80278786100098,
+          "jobs": [
+            {
+              "kind": "inference",
+              "parent_lifetime_seconds": 26.714274662999742,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "inference",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 7,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.08240077900154574,
+                  "execution_started_unix": 1797353975.3102756,
+                  "execution_finished_unix": 1797353975.3926783,
+                  "initial_loss": null,
+                  "final_loss": null,
+                  "checksum": 32.12648391723633
+                }
+              }
+            },
+            {
+              "kind": "training",
+              "parent_lifetime_seconds": 26.73368734900032,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "training",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 8,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.3716425269994943,
+                  "execution_started_unix": 1797353975.3103163,
+                  "execution_finished_unix": 1797353975.681961,
+                  "initial_loss": 2.096675157546997,
+                  "final_loss": 2.0504915714263916,
+                  "checksum": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "trial": 1,
+          "pair_wall_seconds": 17.43984310400083,
+          "jobs": [
+            {
+              "kind": "inference",
+              "parent_lifetime_seconds": 17.376584801999343,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "inference",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 9,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.005714417000490357,
+                  "execution_started_unix": 1797353993.4158452,
+                  "execution_finished_unix": 1797353993.4215605,
+                  "initial_loss": null,
+                  "final_loss": null,
+                  "checksum": -6.368232250213623
+                }
+              }
+            },
+            {
+              "kind": "training",
+              "parent_lifetime_seconds": 17.375702158000422,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "training",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 10,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.017759378999471664,
+                  "execution_started_unix": 1797353993.4162276,
+                  "execution_finished_unix": 1797353993.4339893,
+                  "initial_loss": 2.11570143699646,
+                  "final_loss": 2.062260866165161,
+                  "checksum": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "pair_wall_seconds": 17.105558847000793,
+          "jobs": [
+            {
+              "kind": "training",
+              "parent_lifetime_seconds": 17.000484636999317,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "training",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 12,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.02328421700076433,
+                  "execution_started_unix": 1797354010.3524132,
+                  "execution_finished_unix": 1797354010.375699,
+                  "initial_loss": 2.124756097793579,
+                  "final_loss": 2.0745902061462402,
+                  "checksum": null
+                }
+              }
+            },
+            {
+              "kind": "inference",
+              "parent_lifetime_seconds": 17.071867061999,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "inference",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 11,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.004423270000188495,
+                  "execution_started_unix": 1797354010.4086385,
+                  "execution_finished_unix": 1797354010.4130626,
+                  "initial_loss": null,
+                  "final_loss": null,
+                  "checksum": 6.405014514923096
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "forkserver",
+      "worker_preparation_seconds": 8.91771190899999,
+      "trials": [
+        {
+          "trial": 0,
+          "pair_wall_seconds": 10.27191058400058,
+          "jobs": [
+            {
+              "kind": "inference",
+              "parent_lifetime_seconds": 10.235337758000242,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "inference",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 15,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.07513820399981341,
+                  "execution_started_unix": 1797354030.6553113,
+                  "execution_finished_unix": 1797354030.730452,
+                  "initial_loss": null,
+                  "final_loss": null,
+                  "checksum": 32.12648391723633
+                }
+              }
+            },
+            {
+              "kind": "training",
+              "parent_lifetime_seconds": 10.229912442000568,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "training",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 16,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.124275194000802,
+                  "execution_started_unix": 1797354030.6553044,
+                  "execution_finished_unix": 1797354030.779581,
+                  "initial_loss": 2.096675157546997,
+                  "final_loss": 2.0504915714263916,
+                  "checksum": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "trial": 1,
+          "pair_wall_seconds": 8.811625989999811,
+          "jobs": [
+            {
+              "kind": "inference",
+              "parent_lifetime_seconds": 8.74678214999949,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "inference",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 17,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.009974037999199936,
+                  "execution_started_unix": 1797354039.7575135,
+                  "execution_finished_unix": 1797354039.767488,
+                  "initial_loss": null,
+                  "final_loss": null,
+                  "checksum": -6.368232250213623
+                }
+              }
+            },
+            {
+              "kind": "training",
+              "parent_lifetime_seconds": 8.693392389999644,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "training",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 18,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.023099371001080726,
+                  "execution_started_unix": 1797354039.7786498,
+                  "execution_finished_unix": 1797354039.8017504,
+                  "initial_loss": 2.11570143699646,
+                  "final_loss": 2.062260866165161,
+                  "checksum": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "pair_wall_seconds": 7.129283069998564,
+          "jobs": [
+            {
+              "kind": "inference",
+              "parent_lifetime_seconds": 7.039823740000429,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "inference",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 19,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.005920592999245855,
+                  "execution_started_unix": 1797354046.8704348,
+                  "execution_finished_unix": 1797354046.8763564,
+                  "initial_loss": null,
+                  "final_loss": null,
+                  "checksum": 6.405014514923096
+                }
+              }
+            },
+            {
+              "kind": "training",
+              "parent_lifetime_seconds": 7.083048165999571,
+              "completion": {
+                "outcome": "succeeded",
+                "result": {
+                  "workload": "training",
+                  "device": "cpu",
+                  "hostname": "f261e326dc69",
+                  "pid": 20,
+                  "torch_version": "2.14.0+cpu",
+                  "duration_seconds": 0.014124154999080929,
+                  "execution_started_unix": 1797354046.908709,
+                  "execution_finished_unix": 1797354046.922833,
+                  "initial_loss": 2.124756097793579,
+                  "final_loss": 2.0745902061462402,
+                  "checksum": null
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

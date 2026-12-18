@@ -1,0 +1,1422 @@
+{
+  "scope": "idle recovery transaction, including SQL/ORM/commit; excludes HTTP and ML",
+  "python": "3.12.16",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "reference_source_sha256": "e3cf19e5ec429ed85c735815ff1163c6b15475bdd93b0045fba7c92b62021c4f",
+  "candidate_source_sha256": "b6bcef3a7dbfa29f21759d6e610e45f81774be131ff1748f53c632f2cb6743d2",
+  "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "fixture": "no active jobs, half workers retired; fresh session per invocation",
+  "warmup": "none; five alternating-order trials, every sample retained",
+  "records": [
+    {
+      "workers": 0,
+      "trial": 0,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 42.06264299864415,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.964715999449254,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.443453999963822,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.47201099996164,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.002924001018982,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.180196000059368,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.982499000107055,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 56.96777899902372,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.386266999063082,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.859106998788775,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 0,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 5.772427000920288,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.6552700003085192,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.8012739989644615,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.713874999448308,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.163065999819082,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.10940700021456,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.2081819992745295,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.561382000247249,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.8462949996755924,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.9077080000424758,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 1,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 45.96666299948993,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.4370949999574805,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.120453999348683,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.9081290015019476,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 7.678832998863072,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.742789000374614,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.450479998922674,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.160832999536069,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 7.600652999826707,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.1339039999002125,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 1,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 51.72508900068351,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.25112399898353,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.9767620000930037,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.065097000420792,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.485166000857134,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.675936999774422,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.511201001150766,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.972551998434938,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.977980001058313,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.1819129983196035,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 2,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 6.9923810006002896,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 50.64104200027941,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.383997999160783,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 7.50407400119002,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.332868000550661,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.925996000063606,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.015769999066833,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.575900000621914,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.546820000541629,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 54.771118999269675,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 2,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 4.4795710000471445,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.4655940000666305,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.9199799994094064,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.086626999196596,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.310230999180931,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.92781800130615,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 7.510911998906522,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.279691999021452,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.428356000062195,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.688576998683857,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 3,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 53.469720000066445,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.417049000039697,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 10.223303999737254,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.261152000661241,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.409542000255897,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 7.653840999410022,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.016487999659148,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.561400999999023,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 53.32079000072554,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.9171270004299,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 3,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 5.5726039990986465,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.684578998829238,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.820330999995349,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 12.29150099970866,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.428606000350555,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.849482998906751,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 50.36519699933706,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.978854000000865,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.477217999010463,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 6.092548999731662,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 4,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 6.035810998582747,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.577390000325977,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.036274000100093,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.256835998807219,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.567837999478797,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.722792999018566,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.5059929998387815,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 45.98898400035978,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.975925001213909,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.7685570005123736,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 0,
+      "trial": 4,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 3.360393000548356,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.819092999241548,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.281327999706264,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 7.189760999608552,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.83223300013924,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 3.8434100006270455,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.383004999908735,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 5.15022199942905,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 54.29366399948776,
+          "sql_statements": 2
+        },
+        {
+          "elapsed_ms": 4.025639998872066,
+          "sql_statements": 2
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 0,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 83.86418000009144,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 34.795567000401206,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 77.9639189986483,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 32.769903000371414,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 29.47596100057126,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 32.475648000399815,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 32.9826380002487,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 31.393002998811426,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 26.974735999829136,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 22.364361000654753,
+          "sql_statements": 18
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 0,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 7.231789999423199,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 5.4082629994809395,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 5.526349999854574,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.015653000053135,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 8.285927999168052,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.198946999575128,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 5.658523999954923,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.360588000665302,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.735807999779354,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.881813998916186,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 1,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 6.562630000189529,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.7786260005959775,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.237579000502592,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 8.035929000470787,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 5.894269999771495,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 8.00231200082635,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.997270000487333,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.2856589995353715,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.8768119999731425,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 5.862857000465738,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 1,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 28.171177000331227,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 24.984255000163103,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 28.25207499881799,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 34.45620899947244,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 28.44241700040584,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 40.266272000735626,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 28.169421000711736,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 22.180404999744496,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 27.767260999098653,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 27.638182998998673,
+          "sql_statements": 18
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 2,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 25.648951001130627,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 27.09135800068907,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 27.29954899950826,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 26.311257999623194,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 25.568936000126996,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 35.8388679997006,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 33.30481400007557,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 29.87487499922281,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 26.99750600004336,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 27.795580999736558,
+          "sql_statements": 18
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 2,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 9.913463998600491,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 8.49796299917216,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 8.268499999758205,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 12.172336999356048,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 8.628955998574384,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 9.186667999529163,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.319792999420315,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 5.8734430003823945,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.713625000178581,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.290174000445404,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 3,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 8.81643299908319,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 56.55487900003209,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.539583000630955,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.272065000302973,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.384457999956794,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.480957999883685,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.2998060004465515,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.891911998536671,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.339177998597734,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.95697799892514,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 3,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 69.5022620002419,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 78.7146019993088,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 31.381513999804156,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 74.04540000061388,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 33.785263000027044,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 70.45789400035574,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 28.33747300064715,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 75.49768399985624,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 25.098924999838346,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 33.85055000035209,
+          "sql_statements": 18
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 4,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 28.88084700134641,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 34.56482000001415,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 29.11909700014803,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 27.737723999962327,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 40.74822199982009,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 59.23415000142995,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 38.98961000049894,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 59.92508799863572,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 37.75747600047907,
+          "sql_statements": 18
+        },
+        {
+          "elapsed_ms": 37.571368000499206,
+          "sql_statements": 18
+        }
+      ]
+    },
+    {
+      "workers": 16,
+      "trial": 4,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 8.589365999796428,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 12.12936299998546,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 11.195172999578062,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 13.400351999734994,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 16.193561001273338,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 10.353570998631767,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 9.10186600049201,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 6.2115029995766236,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 9.622720999686862,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 7.319836999158724,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 0,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 190.07954100015922,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 167.7965660001064,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 338.2413390008878,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 501.54583800031105,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 154.5590150017233,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 162.67921300095622,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 201.97109100081434,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 166.84284599978128,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 150.0037620007788,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 253.660011001557,
+          "sql_statements": 130
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 0,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 12.982324000404333,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 16.375058999983594,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 15.027224999357713,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 49.48486499961291,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 15.86187100110692,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 16.992291999486042,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 15.990015999705065,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 56.64738999985275,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 14.334010000311537,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 17.221473999597947,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 1,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 61.63989399829006,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 16.431961999842315,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 291.81542699916463,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 13.549045001127524,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 14.090853999732644,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 15.774710998812225,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 12.71010100026615,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 12.165322999862838,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 12.978480999663589,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 15.098958998351009,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 1,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 300.001493000309,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 390.0881739991746,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 509.82795500021894,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 532.7194900000904,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 252.95853500028898,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 260.5859209998016,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 195.69508699896687,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 252.40297799973632,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 634.3681099988316,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 547.6452510010859,
+          "sql_statements": 130
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 2,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 339.8367249992589,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 438.92141800097306,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 440.16718400052923,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 608.068863999506,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 631.9318830010161,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 228.23680200053786,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 228.7011079988588,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 461.32798199869285,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 586.0392729991872,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 485.94744999900286,
+          "sql_statements": 130
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 2,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 72.89268699969398,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 16.952115000094636,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 16.70150500103773,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 63.98161499964772,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 20.189953000226524,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 23.20853099990927,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 61.99713499881909,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 18.518014998335275,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 66.61687899941171,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 18.193969001004007,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 3,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 19.489964999593212,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 65.17615099983232,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 19.216311999116442,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 25.301522999143344,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 77.52652300041518,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 78.24061199971766,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 24.579412000093726,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 20.73716599988984,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 72.47008699960134,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 24.005536000913708,
+          "sql_statements": 3
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 3,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 254.27218299955712,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 205.16275900081382,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 293.61834799965436,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 213.0389659996581,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 510.0198639993323,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 599.6737100012979,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 531.7062189988064,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 283.7413249999372,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 270.35368799988646,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 241.85332500019285,
+          "sql_statements": 130
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 4,
+      "version": "reference",
+      "samples": [
+        {
+          "elapsed_ms": 380.08219100083807,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 706.8825070000457,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 310.2113820004888,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 220.52715800055012,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 210.54593400003796,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 266.8845779990079,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 381.6762180013029,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 497.8313199990225,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 417.940801999066,
+          "sql_statements": 130
+        },
+        {
+          "elapsed_ms": 617.86440799915,
+          "sql_statements": 130
+        }
+      ]
+    },
+    {
+      "workers": 128,
+      "trial": 4,
+      "version": "candidate",
+      "samples": [
+        {
+          "elapsed_ms": 18.97224999993341,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 13.9454799991654,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 15.773797000292689,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 14.198762999512837,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 14.430397999603883,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 15.174758000284783,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 14.048838000235264,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 14.74824599972635,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 12.806318000002648,
+          "sql_statements": 3
+        },
+        {
+          "elapsed_ms": 13.21354399988195,
+          "sql_statements": 3
+        }
+      ]
+    }
+  ]
+}

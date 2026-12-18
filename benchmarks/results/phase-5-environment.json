@@ -1,0 +1,18 @@
+{
+  "captured_utc": "2026-12-16T01:44:53.8505978Z",
+  "scope": "Host and Docker environment snapshot during the Phase 5 lab; resource limits are in compose.yaml",
+  "cpu": [
+    {
+      "Name": "AMD Ryzen 5 8640HS w/ Radeon 760M Graphics     ",
+      "NumberOfCores": 6,
+      "NumberOfLogicalProcessors": 12
+    }
+  ],
+  "physical_memory_bytes": 7833767936,
+  "docker": "12 5156061184 \"29.9.2\" \"linux\"",
+  "images": [
+    "sha256:d5e105e6e2617066aa42a705e3ea7d9496c4519513248bc5f8064f574de5fe79 mlsbench-api:latest",
+    "sha256:07c4e6eb03a14938520887df72fdba05eb7127b50aaa29b25da1a6aa17da1116 mlsbench-worker:latest",
+    "sha256:304bafdcf7f29eb9216d6b5cca69307dd72a4b88ca4a69b183135323a30d13dd mlinference-test:latest"
+  ]
+}
