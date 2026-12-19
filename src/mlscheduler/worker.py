@@ -12,6 +12,7 @@ from uuid import uuid4
 from mlscheduler.client import ClusterClient
 from mlscheduler.config import Settings
 from mlscheduler.execution import JobProcess, prepare_execution
+from mlscheduler.observability import configure_logging
 
 
 def observed_rss_mb() -> int:
@@ -60,7 +61,7 @@ def discover_memory_mb() -> int:
 
 
 def main():
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    configure_logging("worker")
     settings = Settings()
     # Broker initialization may be slow. Do it before any lease exists.
     prepare_execution(settings.execution_start_method)
@@ -88,7 +89,7 @@ def main():
             stopping.wait(1)
     if stopping.is_set():
         return
-    logging.info("registered worker=%s capacity=%s", worker_id, registration)
+    logging.info("worker_registered", extra={"worker_id": str(worker_id)})
     active: dict[str, JobProcess] = {}
     sequence = 0
     last_ack = last_heartbeat = 0.0
@@ -128,10 +129,12 @@ def main():
                     try:
                         client.post(root + f"/jobs/{task.job['id']}/complete", task.completion)
                         logging.info(
-                            "worker=%s job=%s outcome=%s",
-                            worker_id,
-                            task.job["id"],
-                            task.completion["outcome"],
+                            "job_reported",
+                            extra={
+                                "worker_id": str(worker_id),
+                                "job_id": str(task.job["id"]),
+                                "outcome": task.completion["outcome"],
+                            },
                         )
                     except HTTPError as exc:
                         if exc.code != 409:
@@ -177,7 +180,7 @@ def main():
     finally:
         for task in active.values():
             task.close()
-    logging.info("worker=%s drained", worker_id)
+    logging.info("worker_drained", extra={"worker_id": str(worker_id)})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+groups:
+  - name: scheduler
+    rules:
+      - alert: SchedulerScrapeUnavailable
+        expr: up{job="mlscheduler"} == 0
+        for: 1m
+        annotations:
+          summary: Scheduler cannot be scraped; inspect API, auth and connectivity
+      - alert: SchedulerDatabaseUnavailable
+        expr: mlscheduler_database_up == 0
+        for: 1m
+        annotations:
+          summary: API responds but its database scrape failed
+      - alert: SchedulerQueueWithoutWorkers
+        expr: (mlscheduler_jobs{state="queued"} > 0) and on() (mlscheduler_live_workers == 0)
+        for: 1m
+        annotations:
+          summary: Queued jobs have no live workers; inspect worker logs and leases

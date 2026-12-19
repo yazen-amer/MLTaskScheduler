@@ -6,6 +6,7 @@ from uuid import UUID
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Response
 from fastapi.responses import JSONResponse
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -15,6 +16,7 @@ from mlscheduler.config import Settings
 from mlscheduler.db import make_engine, make_session_factory
 from mlscheduler.errors import MissingWorker
 from mlscheduler.models import Attempt, JobStatus, Worker
+from mlscheduler.observability import RequestTelemetry, Telemetry, configure_logging
 from mlscheduler.policies import Strategy
 from mlscheduler.schemas import (
     Assignment,
@@ -42,7 +44,8 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
     factory = session_factory
     engine = None
     if factory is None:
-        engine = make_engine(settings.database_url)
+        configure_logging("api")
+        engine = make_engine(settings.database_url, settings)
         factory = make_session_factory(engine)
 
     @asynccontextmanager
@@ -52,6 +55,11 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
             engine.dispose()
 
     app = FastAPI(title="ML Workload Scheduler", version="0.1.0", lifespan=lifespan)
+    telemetry = Telemetry(factory)
+    app.state.telemetry = telemetry
+    app.add_middleware(
+        RequestTelemetry, telemetry=telemetry, max_request_bytes=settings.max_request_bytes
+    )
 
     def session_dependency() -> Iterator[Session]:
         with factory() as session:
@@ -60,6 +68,24 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
     def require_cluster_token(x_cluster_token: str = Header(default="")):
         if not compare_digest(x_cluster_token.encode(), settings.cluster_token.encode()):
             raise HTTPException(401, "Invalid cluster token")
+
+    def require_public_token(authorization: str = Header(default="")):
+        if settings.public_api_token is not None and not compare_digest(
+            authorization.encode(), ("Bearer " + settings.public_api_token).encode()
+        ):
+            raise HTTPException(
+                401, "Bearer token required", headers={"WWW-Authenticate": "Bearer"}
+            )
+
+    public = [Depends(require_public_token)]
+
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error_handler(request, exc):
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Database unavailable"},
+            headers={"Retry-After": "1"},
+        )
 
     @app.exception_handler(MissingWorker)
     async def missing_worker_handler(request, exc):
@@ -84,11 +110,17 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
         try:
             # Check schema presence as well as connectivity.
             session.execute(text("SELECT id FROM jobs LIMIT 0"))
+            if session.scalar(text("SELECT version_num FROM alembic_version")) != "0004":
+                raise HTTPException(503, "Database migration not ready")
         except SQLAlchemyError as exc:
             raise HTTPException(503, "Database not ready") from exc
         return {"status": "ready"}
 
-    @app.post("/v1/jobs", response_model=JobView, status_code=201)
+    @app.get("/metrics", dependencies=public)
+    def metrics():
+        return Response(generate_latest(telemetry.registry), media_type=CONTENT_TYPE_LATEST)
+
+    @app.post("/v1/jobs", response_model=JobView, status_code=201, dependencies=public)
     def submit(
         body: JobSubmission,
         response: Response,
@@ -101,7 +133,7 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
         response.headers["Location"] = f"/v1/jobs/{job.id}"
         return job
 
-    @app.get("/v1/jobs", response_model=list[JobView])
+    @app.get("/v1/jobs", response_model=list[JobView], dependencies=public)
     def listing(
         status: JobStatus | None = None,
         limit: int = Query(50, ge=1, le=200),
@@ -110,11 +142,11 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
     ):
         return list_jobs(session, status, limit, offset)
 
-    @app.get("/v1/jobs/{job_id}", response_model=JobView)
+    @app.get("/v1/jobs/{job_id}", response_model=JobView, dependencies=public)
     def read(job_id: UUID, session: Session = Depends(session_dependency)):
         return get_job(session, job_id)
 
-    @app.get("/v1/jobs/{job_id}/attempts", response_model=list[AttemptView])
+    @app.get("/v1/jobs/{job_id}/attempts", response_model=list[AttemptView], dependencies=public)
     def attempts(job_id: UUID, session: Session = Depends(session_dependency)):
         get_job(session, job_id)
         return list(
@@ -123,11 +155,11 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
             )
         )
 
-    @app.post("/v1/jobs/{job_id}/cancel", response_model=JobView)
+    @app.post("/v1/jobs/{job_id}/cancel", response_model=JobView, dependencies=public)
     def cancel(job_id: UUID, session: Session = Depends(session_dependency)):
         return cancel_job(session, job_id)
 
-    @app.get("/v1/workers", response_model=list[WorkerView])
+    @app.get("/v1/workers", response_model=list[WorkerView], dependencies=public)
     def workers(session: Session = Depends(session_dependency)):
         return list(session.scalars(select(Worker).order_by(Worker.id)))
 
@@ -141,7 +173,11 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
     def dispatch(strategy: Strategy | None = None, session: Session = Depends(session_dependency)):
         start = perf_counter()
         assigned = cluster.dispatch(session, strategy or settings.scheduling_strategy, settings)
-        return {"assigned": assigned, "elapsed_ms": (perf_counter() - start) * 1000}
+        elapsed = perf_counter() - start
+        policy = (strategy or settings.scheduling_strategy).value
+        telemetry.dispatch.labels(policy).observe(elapsed)
+        telemetry.assigned.labels(policy).inc(assigned)
+        return {"assigned": assigned, "elapsed_ms": elapsed * 1000}
 
     @app.post("/internal/recover", dependencies=internal)
     def recover(session: Session = Depends(session_dependency)):
@@ -153,7 +189,7 @@ def create_app(settings: Settings | None = None, session_factory=None) -> FastAP
     def heartbeat(worker_id: UUID, body: Heartbeat, session: Session = Depends(session_dependency)):
         return cluster.heartbeat(session, worker_id, body, settings)
 
-    @app.get("/v1/scheduling")
+    @app.get("/v1/scheduling", dependencies=public)
     def scheduling():
         return {
             "strategy": settings.scheduling_strategy,

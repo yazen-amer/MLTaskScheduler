@@ -1,0 +1,32 @@
+name: Scheduler verification
+on: [push, pull_request, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build locked CPU test/runtime images
+        run: docker compose -f compose.ci.yaml build api worker test
+      - name: Lint and formatting
+        run: docker compose -f compose.ci.yaml run --rm test sh -c 'ruff check src tests scripts benchmarks && ruff format --check src tests scripts benchmarks'
+      - name: SQLite, PostgreSQL, migrations and CPU execution tests
+        run: docker compose -f compose.ci.yaml run --rm test
+      - name: Start independent hardened services
+        run: docker compose -f compose.ci.yaml up -d --wait --scale worker=2 api worker scheduler
+      - name: Real jobs, auth, metrics and reservation release
+        run: docker compose -f compose.ci.yaml run --rm test python scripts/verify_stack.py > phase-6-stack.json
+      - name: Preserve logs
+        if: always()
+        run: docker compose -f compose.ci.yaml logs --no-color > phase-6-services.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-6-evidence
+          path: |
+            phase-6-stack.json
+            phase-6-services.log
+      - name: Stop isolated CI services
+        if: always()
+        run: docker compose -f compose.ci.yaml down --timeout 30

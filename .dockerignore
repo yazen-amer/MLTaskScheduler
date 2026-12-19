@@ -1,5 +1,7 @@
 .git
 .venv
+.phase6-venv
+benchmarks/results
 .uv-cache
 .uv-python
 .docker-local

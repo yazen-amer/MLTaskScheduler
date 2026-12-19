@@ -1,6 +1,11 @@
+x-app-hardening: &app-hardening
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
 services:
   postgres:
-    image: postgres:17
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
     environment:
       POSTGRES_USER: scheduler
       POSTGRES_PASSWORD: scheduler
@@ -15,6 +20,7 @@ services:
       timeout: 3s
       retries: 20
   migrate:
+    <<: *app-hardening
     build:
       context: .
       target: runtime
@@ -25,11 +31,15 @@ services:
       postgres:
         condition: service_healthy
   api:
+    <<: *app-hardening
+    cpus: 1
+    mem_limit: 512m
     build:
       context: .
       target: runtime
     environment:
       MLS_DATABASE_URL: postgresql+psycopg://scheduler:scheduler@postgres:5432/scheduler
+      MLS_PUBLIC_API_TOKEN: ${MLS_PUBLIC_API_TOKEN:-}
       MLS_CLUSTER_TOKEN: ${MLS_CLUSTER_TOKEN:-local-development-cluster-token}
       MLS_SCHEDULING_STRATEGY: ${MLS_SCHEDULING_STRATEGY:-fifo}
       MLS_WORKER_TIMEOUT_SECONDS: ${MLS_WORKER_TIMEOUT_SECONDS:-30}
@@ -56,6 +66,9 @@ services:
       postgres:
         condition: service_healthy
   scheduler:
+    <<: *app-hardening
+    cpus: 0.5
+    mem_limit: 192m
     profiles: ["execution"]
     build:
       context: .
@@ -68,6 +81,7 @@ services:
       api:
         condition: service_healthy
   worker:
+    <<: *app-hardening
     profiles: ["execution"]
     build:
       context: .
@@ -84,5 +98,20 @@ services:
     depends_on:
       api:
         condition: service_healthy
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.17.0
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=24h"]
+    read_only: true
+    tmpfs: [/prometheus]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 256m
+    depends_on: {api: {condition: service_healthy}}
 volumes:
   postgres_data:

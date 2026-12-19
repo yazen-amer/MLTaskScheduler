@@ -7,10 +7,11 @@ from urllib.error import HTTPError, URLError
 
 from mlscheduler.client import ClusterClient
 from mlscheduler.config import Settings
+from mlscheduler.observability import configure_logging
 
 
 def main():
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    configure_logging("scheduler")
     settings = Settings()
     client = ClusterClient(settings.api_url, settings.cluster_token)
     stopping = Event()
@@ -20,7 +21,7 @@ def main():
         try:
             count = client.post("/internal/dispatch")["assigned"]
             if count:
-                logging.info("assigned=%d", count)
+                logging.info("dispatch_committed", extra={"assigned": count})
         except (URLError, TimeoutError, OSError) as exc:
             if isinstance(exc, HTTPError) and exc.code < 500:
                 raise

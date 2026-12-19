@@ -1,0 +1,75 @@
+name: mlsverify
+x-client: &client
+  MLS_API_URL: http://api:8000
+  MLS_CLUSTER_TOKEN: ci-local-cluster-token-only
+services:
+  postgres:
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_USER: scheduler
+      POSTGRES_PASSWORD: scheduler
+      POSTGRES_DB: scheduler
+    tmpfs: [/var/lib/postgresql/data]
+    mem_limit: 384m
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U scheduler -d scheduler"]
+      interval: 2s
+      retries: 30
+  api:
+    image: mlsverify-api
+    build: {context: ., target: runtime}
+    environment:
+      <<: *client
+      MLS_DATABASE_URL: postgresql+psycopg://scheduler:scheduler@postgres:5432/scheduler
+      MLS_PUBLIC_API_TOKEN: ci-public-api-token-with-more-than-32-characters
+      MLS_WORKER_TIMEOUT_SECONDS: "120"
+      MLS_JOB_LEASE_SECONDS: "120"
+    command: [sh, -c, "alembic upgrade head && uvicorn mlscheduler.api:create_app --factory --host 0.0.0.0 --port 8000 --no-access-log"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 1
+    mem_limit: 512m
+    depends_on: {postgres: {condition: service_healthy}}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')"]
+      interval: 3s
+      retries: 30
+  worker:
+    image: mlsverify-worker
+    build: {context: ., target: worker}
+    environment:
+      <<: *client
+      MLS_WORKER_CPU: "2"
+      MLS_WORKER_MEMORY_MB: "1024"
+      MLS_WORKER_CONCURRENCY: "2"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2
+    mem_limit: 1536m
+    stop_grace_period: 30s
+    depends_on: {api: {condition: service_healthy}}
+  scheduler:
+    image: mlsverify-api
+    command: [python, -m, mlscheduler.scheduler]
+    environment: *client
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 192m
+    depends_on: {api: {condition: service_healthy}}
+  test:
+    image: mlsverify-test
+    build: {context: ., target: test}
+    environment:
+      MLS_API_URL: http://api:8000
+      TEST_DATABASE_URL: postgresql+psycopg://scheduler:scheduler@postgres:5432/scheduler
+      VERIFY_API_TOKEN: ci-public-api-token-with-more-than-32-characters
+    cpus: 2
+    mem_limit: 2g
+    depends_on: {postgres: {condition: service_healthy}}
