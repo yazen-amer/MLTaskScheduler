@@ -14,6 +14,8 @@ Right now it runs CPU PyTorch workloads across multiple Docker worker containers
 - Rejection of stale results after a worker loses its lease
 - Idempotent job submission and cancellation of running jobs
 - Repeated real-worker benchmarks, batched recovery reads and an optional Linux CPU forkserver startup path
+- JSON request/worker logs, Prometheus metrics and optional public API authentication
+- PostgreSQL and real-worker verification in GitHub Actions, with isolated CI data
 
 ## How it works
 
@@ -96,7 +98,7 @@ FIFO is the default.
 
 ## Tests and benchmarks
 
-The latest full Docker test run passed 69 tests, including PostgreSQL concurrency tests and real PyTorch execution. See the [Phase 5 verification](docs/verification/phase-5.md).
+The latest Linux CI run passed 77 tests, including PostgreSQL concurrency tests and real PyTorch execution. CI also checks an authenticated API with two independent workers. See [Phase 6 verification](docs/verification/phase-6.md).
 
 ```powershell
 docker compose --profile test run --build --rm test
@@ -171,9 +173,9 @@ This is still a local project, not a production-ready scheduler.
 - Retries don't guarantee exactly-once execution. Old and replacement processes can overlap.
 - Priority scheduling can starve jobs, and infeasible jobs can stay queued indefinitely.
 - Short leases can cause false failure detection under load. Starting a new Python/PyTorch process for each attempt also has a cost.
-- The public API has no authentication. Compose binds ports locally and uses development credentials. The internal shared token isn't production authorization.
+- Optional shared bearer authentication protects public routes and metrics. Defaults remain loopback development access; there is no tenant authorization or per-user rate limit.
 
-The policy comparisons and two targeted changes are in Phase 5. Recovery still locks all workers, and process startup still matters. The default worker uses spawn; the optional CPU forkserver path was measured separately and used consistently in the policy lab. Monitoring and CI are next, pending Phase 6 approval.
+The policy comparisons and two targeted changes are in Phase 5. Phase 6 adds monitoring, CI and deployment safeguards. Recovery still locks all workers, and process startup still matters. The default worker uses spawn. Final audit and interview preparation are next, pending Phase 7 approval.
 
 ## More docs
 
@@ -185,3 +187,12 @@ The policy comparisons and two targeted changes are in Phase 5. Recovery still l
 - [Project plan](docs/plan.md)
 - [Phase 5 benchmark lab](benchmarks/README.md)
 - [Phase 5 study guide](docs/lessons/phase-5.md) and [separate answers](docs/lessons/phase-5-answers.md)
+- [Operations, metrics and security limits](docs/operations.md)
+- [Phase 6 study guide](docs/lessons/phase-6.md) and [separate answers](docs/lessons/phase-6-answers.md)
+
+For local monitoring, rebuild the API and run `docker compose --profile monitoring up -d prometheus`.
+Prometheus binds `127.0.0.1:9090`. If enabling `MLS_PUBLIC_API_TOKEN`, configure the scraper's bearer
+token file as described in the runbook. Request bodies are limited to 16 KiB by default.
+
+On this Windows workspace, an older `.venv` has a different filesystem owner. If uv reports access
+denied, use `$env:UV_PROJECT_ENVIRONMENT = Join-Path $PWD '.phase6-venv'` before `uv sync --frozen`.

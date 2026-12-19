@@ -1,5 +1,24 @@
 # Architectural decision log
 
+## ADR 011 — Separate operational evidence from scheduling authority
+
+Accepted in Phase 6. Use process-local HTTP/assignment counters and latency histograms, plus
+database-derived current-state gauges. The database stays authoritative across retries/restarts;
+metric snapshots may be incomplete or inconsistent across consecutive queries. Label route
+templates/methods/statuses, never job IDs or tokens. A separate registry per app keeps tests
+independent. A single API process avoids inventing multiprocess aggregation semantics.
+
+Expose an explicit database_up=0 on scrape failure, protect metrics with the optional public
+token, and keep health probes distinct from worker capacity. Structured logs carry request/job
+identity without payloads. Internal and public credentials have separate scopes. Bound streamed
+bodies and database waits, preserve configured PostgreSQL options, and sanitize failures while
+retaining idempotency for unknown commit outcomes. These measures do not implement tenant security,
+HA, queue admission or durable audit storage. CI tests the intended hardened single-host deployment
+with a separate tmpfs database and real workers; shared-runner timings are not benchmark evidence.
+
+References: [Prometheus naming/cardinality](https://prometheus.io/docs/practices/naming/),
+[Python custom collectors](https://prometheus.github.io/client_python/collector/custom/).
+
 Decisions are revisited when measurements or implementation evidence justify a change.
 
 ## ADR 001 — PostgreSQL owns state; defer Redis

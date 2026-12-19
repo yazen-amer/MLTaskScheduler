@@ -1,0 +1,446 @@
+{
+  "scope": "functional CI stack; not a benchmark",
+  "jobs": [
+    {
+      "id": "da793adf-e596-42b9-8d57-db004a53dfec",
+      "kind": "inference",
+      "status": "succeeded",
+      "parameters": {
+        "batch_size": 32,
+        "iterations": 10,
+        "seed": 0
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-19T17:54:00.908713Z",
+      "updated_at": "2026-12-19T17:54:13.286104Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+      "assigned_at": "2026-12-19T17:54:02.011547Z",
+      "started_at": "2026-12-19T17:54:02.263782Z",
+      "finished_at": "2026-12-19T17:54:13.286104Z",
+      "result": {
+        "workload": "inference",
+        "device": "cpu",
+        "hostname": "a8319b6802f7",
+        "pid": 8,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.0018333659999996144,
+        "execution_started_unix": 1797702852.5491292,
+        "execution_finished_unix": 1797702852.550963,
+        "initial_loss": null,
+        "final_loss": null,
+        "checksum": 32.12648391723633
+      },
+      "max_attempts": 3,
+      "attempt_count": 1,
+      "next_eligible_at": null
+    },
+    {
+      "id": "acb88618-28e4-455c-adf5-19cde6d8c515",
+      "kind": "training",
+      "status": "succeeded",
+      "parameters": {
+        "samples": 256,
+        "epochs": 3,
+        "seed": 1
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-19T17:54:00.914220Z",
+      "updated_at": "2026-12-19T17:54:13.295924Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+      "assigned_at": "2026-12-19T17:54:02.011547Z",
+      "started_at": "2026-12-19T17:54:02.263782Z",
+      "finished_at": "2026-12-19T17:54:13.295924Z",
+      "result": {
+        "workload": "training",
+        "device": "cpu",
+        "hostname": "a8319b6802f7",
+        "pid": 9,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.004590041000000156,
+        "execution_started_unix": 1797702852.5607913,
+        "execution_finished_unix": 1797702852.5653815,
+        "initial_loss": 2.0902464389801025,
+        "final_loss": 2.0457515716552734,
+        "checksum": null
+      },
+      "max_attempts": 3,
+      "attempt_count": 1,
+      "next_eligible_at": null
+    },
+    {
+      "id": "aaac80c3-be92-4340-bc23-9e04b1b7b44c",
+      "kind": "inference",
+      "status": "succeeded",
+      "parameters": {
+        "batch_size": 32,
+        "iterations": 10,
+        "seed": 2
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-19T17:54:00.918319Z",
+      "updated_at": "2026-12-19T17:54:12.731942Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+      "assigned_at": "2026-12-19T17:54:02.011547Z",
+      "started_at": "2026-12-19T17:54:02.089904Z",
+      "finished_at": "2026-12-19T17:54:12.731942Z",
+      "result": {
+        "workload": "inference",
+        "device": "cpu",
+        "hostname": "d4a473c18565",
+        "pid": 8,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.002267683000013676,
+        "execution_started_unix": 1797702852.2003102,
+        "execution_finished_unix": 1797702852.2025785,
+        "initial_loss": null,
+        "final_loss": null,
+        "checksum": 6.405012607574463
+      },
+      "max_attempts": 3,
+      "attempt_count": 1,
+      "next_eligible_at": null
+    },
+    {
+      "id": "0b8c54c0-8817-4726-8eb3-1e45a65df86a",
+      "kind": "training",
+      "status": "succeeded",
+      "parameters": {
+        "samples": 256,
+        "epochs": 3,
+        "seed": 3
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-19T17:54:00.922446Z",
+      "updated_at": "2026-12-19T17:54:13.276230Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+      "assigned_at": "2026-12-19T17:54:02.011547Z",
+      "started_at": "2026-12-19T17:54:02.089904Z",
+      "finished_at": "2026-12-19T17:54:13.276230Z",
+      "result": {
+        "workload": "training",
+        "device": "cpu",
+        "hostname": "d4a473c18565",
+        "pid": 9,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.004853749999995216,
+        "execution_started_unix": 1797702852.5266936,
+        "execution_finished_unix": 1797702852.5315475,
+        "initial_loss": 2.097172737121582,
+        "final_loss": 2.05269718170166,
+        "checksum": null
+      },
+      "max_attempts": 3,
+      "attempt_count": 1,
+      "next_eligible_at": null
+    },
+    {
+      "id": "99105a6e-cf04-430d-8d85-42a612dfac59",
+      "kind": "inference",
+      "status": "succeeded",
+      "parameters": {
+        "batch_size": 32,
+        "iterations": 10,
+        "seed": 4
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-19T17:54:00.926548Z",
+      "updated_at": "2026-12-19T17:54:23.808711Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+      "assigned_at": "2026-12-19T17:54:12.832588Z",
+      "started_at": "2026-12-19T17:54:13.013294Z",
+      "finished_at": "2026-12-19T17:54:23.808711Z",
+      "result": {
+        "workload": "inference",
+        "device": "cpu",
+        "hostname": "d4a473c18565",
+        "pid": 10,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.0020596760000159975,
+        "execution_started_unix": 1797702863.189652,
+        "execution_finished_unix": 1797702863.191712,
+        "initial_loss": null,
+        "final_loss": null,
+        "checksum": 26.573379516601562
+      },
+      "max_attempts": 3,
+      "attempt_count": 1,
+      "next_eligible_at": null
+    },
+    {
+      "id": "f1ebc36e-3f97-4439-8d32-032fd8710176",
+      "kind": "training",
+      "status": "succeeded",
+      "parameters": {
+        "samples": 256,
+        "epochs": 3,
+        "seed": 5
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-19T17:54:00.930766Z",
+      "updated_at": "2026-12-19T17:54:24.363231Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+      "assigned_at": "2026-12-19T17:54:13.357939Z",
+      "started_at": "2026-12-19T17:54:13.557381Z",
+      "finished_at": "2026-12-19T17:54:24.363231Z",
+      "result": {
+        "workload": "training",
+        "device": "cpu",
+        "hostname": "a8319b6802f7",
+        "pid": 10,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.004733166999983496,
+        "execution_started_unix": 1797702863.708787,
+        "execution_finished_unix": 1797702863.7135203,
+        "initial_loss": 2.1366775035858154,
+        "final_loss": 2.085188627243042,
+        "checksum": null
+      },
+      "max_attempts": 3,
+      "attempt_count": 1,
+      "next_eligible_at": null
+    },
+    {
+      "id": "acf1731c-4ade-44f4-bcbd-5ee5c7c6c09e",
+      "kind": "inference",
+      "status": "succeeded",
+      "parameters": {
+        "batch_size": 32,
+        "iterations": 10,
+        "seed": 6
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-19T17:54:00.935215Z",
+      "updated_at": "2026-12-19T17:54:24.372356Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+      "assigned_at": "2026-12-19T17:54:13.357939Z",
+      "started_at": "2026-12-19T17:54:13.557381Z",
+      "finished_at": "2026-12-19T17:54:24.372356Z",
+      "result": {
+        "workload": "inference",
+        "device": "cpu",
+        "hostname": "a8319b6802f7",
+        "pid": 11,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.0021446829999831607,
+        "execution_started_unix": 1797702863.8402135,
+        "execution_finished_unix": 1797702863.8423586,
+        "initial_loss": null,
+        "final_loss": null,
+        "checksum": -15.546045303344727
+      },
+      "max_attempts": 3,
+      "attempt_count": 1,
+      "next_eligible_at": null
+    },
+    {
+      "id": "25315cd4-2df3-4e13-8ca2-58eea592eacc",
+      "kind": "training",
+      "status": "succeeded",
+      "parameters": {
+        "samples": 256,
+        "epochs": 3,
+        "seed": 7
+      },
+      "cpu": 1,
+      "memory_mb": 512,
+      "gpu": 0,
+      "priority": 0,
+      "created_at": "2026-12-19T17:54:00.939302Z",
+      "updated_at": "2026-12-19T17:54:24.095428Z",
+      "version": 4,
+      "error": null,
+      "worker_id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+      "assigned_at": "2026-12-19T17:54:13.357939Z",
+      "started_at": "2026-12-19T17:54:13.544949Z",
+      "finished_at": "2026-12-19T17:54:24.095428Z",
+      "result": {
+        "workload": "training",
+        "device": "cpu",
+        "hostname": "d4a473c18565",
+        "pid": 11,
+        "torch_version": "2.14.0+cpu",
+        "duration_seconds": 0.004831238999997822,
+        "execution_started_unix": 1797702863.497911,
+        "execution_finished_unix": 1797702863.502743,
+        "initial_loss": 2.10578989982605,
+        "final_loss": 2.0524697303771973,
+        "checksum": null
+      },
+      "max_attempts": 3,
+      "attempt_count": 1,
+      "next_eligible_at": null
+    }
+  ],
+  "attempts": [
+    [
+      {
+        "number": 1,
+        "worker_id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+        "status": "succeeded",
+        "assigned_at": "2026-12-19T17:54:02.011547Z",
+        "started_at": "2026-12-19T17:54:02.263782Z",
+        "finished_at": "2026-12-19T17:54:13.286104Z",
+        "lease_expires_at": "2026-12-19T17:56:12.752317Z",
+        "error": null
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "worker_id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+        "status": "succeeded",
+        "assigned_at": "2026-12-19T17:54:02.011547Z",
+        "started_at": "2026-12-19T17:54:02.263782Z",
+        "finished_at": "2026-12-19T17:54:13.295924Z",
+        "lease_expires_at": "2026-12-19T17:56:12.752317Z",
+        "error": null
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "worker_id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+        "status": "succeeded",
+        "assigned_at": "2026-12-19T17:54:02.011547Z",
+        "started_at": "2026-12-19T17:54:02.089904Z",
+        "finished_at": "2026-12-19T17:54:12.731942Z",
+        "lease_expires_at": "2026-12-19T17:56:11.873539Z",
+        "error": null
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "worker_id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+        "status": "succeeded",
+        "assigned_at": "2026-12-19T17:54:02.011547Z",
+        "started_at": "2026-12-19T17:54:02.089904Z",
+        "finished_at": "2026-12-19T17:54:13.276230Z",
+        "lease_expires_at": "2026-12-19T17:56:13.004694Z",
+        "error": null
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "worker_id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+        "status": "succeeded",
+        "assigned_at": "2026-12-19T17:54:12.832588Z",
+        "started_at": "2026-12-19T17:54:13.013294Z",
+        "finished_at": "2026-12-19T17:54:23.808711Z",
+        "lease_expires_at": "2026-12-19T17:56:22.983051Z",
+        "error": null
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "worker_id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+        "status": "succeeded",
+        "assigned_at": "2026-12-19T17:54:13.357939Z",
+        "started_at": "2026-12-19T17:54:13.557381Z",
+        "finished_at": "2026-12-19T17:54:24.363231Z",
+        "lease_expires_at": "2026-12-19T17:56:23.825349Z",
+        "error": null
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "worker_id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+        "status": "succeeded",
+        "assigned_at": "2026-12-19T17:54:13.357939Z",
+        "started_at": "2026-12-19T17:54:13.557381Z",
+        "finished_at": "2026-12-19T17:54:24.372356Z",
+        "lease_expires_at": "2026-12-19T17:56:23.825349Z",
+        "error": null
+      }
+    ],
+    [
+      {
+        "number": 1,
+        "worker_id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+        "status": "succeeded",
+        "assigned_at": "2026-12-19T17:54:13.357939Z",
+        "started_at": "2026-12-19T17:54:13.544949Z",
+        "finished_at": "2026-12-19T17:54:24.095428Z",
+        "lease_expires_at": "2026-12-19T17:56:24.084370Z",
+        "error": null
+      }
+    ]
+  ],
+  "workers": [
+    {
+      "id": "3bc9e3d1-d1a7-4986-8165-3aa0d50b06e1",
+      "name": "a8319b6802f7",
+      "cpu": 2,
+      "memory_mb": 1024,
+      "max_jobs": 2,
+      "accepting": true,
+      "reserved_cpu": 0,
+      "reserved_memory_mb": 0,
+      "reserved_jobs": 0,
+      "reported_rss_mb": 744,
+      "registered_at": "2026-12-19T17:54:00.691393Z",
+      "last_report_at": "2026-12-19T17:54:23.825349Z",
+      "last_heartbeat_at": "2026-12-19T17:54:23.825349Z",
+      "expires_at": "2026-12-19T17:56:23.825349Z",
+      "retired": false,
+      "heartbeat_sequence": 22
+    },
+    {
+      "id": "e4c6663d-3136-45ea-97b8-c905c5c71855",
+      "name": "d4a473c18565",
+      "cpu": 2,
+      "memory_mb": 1024,
+      "max_jobs": 2,
+      "accepting": true,
+      "reserved_cpu": 0,
+      "reserved_memory_mb": 0,
+      "reserved_jobs": 0,
+      "reported_rss_mb": 79,
+      "registered_at": "2026-12-19T17:54:00.804573Z",
+      "last_report_at": "2026-12-19T17:54:24.084370Z",
+      "last_heartbeat_at": "2026-12-19T17:54:24.084370Z",
+      "expires_at": "2026-12-19T17:56:24.084370Z",
+      "retired": false,
+      "heartbeat_sequence": 22
+    }
+  ],
+  "metrics": "# HELP mlscheduler_database_up Database scrape succeeded\n# TYPE mlscheduler_database_up gauge\nmlscheduler_database_up 1.0\n# HELP mlscheduler_jobs Durable jobs by current state\n# TYPE mlscheduler_jobs gauge\nmlscheduler_jobs{state=\"queued\"} 0.0\nmlscheduler_jobs{state=\"assigned\"} 0.0\nmlscheduler_jobs{state=\"running\"} 0.0\nmlscheduler_jobs{state=\"cancelling\"} 0.0\nmlscheduler_jobs{state=\"succeeded\"} 8.0\nmlscheduler_jobs{state=\"failed\"} 0.0\nmlscheduler_jobs{state=\"cancelled\"} 0.0\n# HELP mlscheduler_attempts Durable attempts by state\n# TYPE mlscheduler_attempts gauge\nmlscheduler_attempts{state=\"assigned\"} 0.0\nmlscheduler_attempts{state=\"running\"} 0.0\nmlscheduler_attempts{state=\"succeeded\"} 8.0\nmlscheduler_attempts{state=\"failed\"} 0.0\nmlscheduler_attempts{state=\"expired\"} 0.0\nmlscheduler_attempts{state=\"cancelled\"} 0.0\n# HELP mlscheduler_live_workers Unexpired non-retired workers\n# TYPE mlscheduler_live_workers gauge\nmlscheduler_live_workers 2.0\n# HELP mlscheduler_reserved_cpu_slots Reserved slots on live workers; not physical CPU use\n# TYPE mlscheduler_reserved_cpu_slots gauge\nmlscheduler_reserved_cpu_slots 0.0\n# HELP mlscheduler_reserved_memory_bytes Admission reservations on live workers\n# TYPE mlscheduler_reserved_memory_bytes gauge\nmlscheduler_reserved_memory_bytes 0.0\n# HELP mlscheduler_reported_rss_bytes Last process-tree RSS reports on live workers\n# TYPE mlscheduler_reported_rss_bytes gauge\nmlscheduler_reported_rss_bytes 8.62978048e+08\n# HELP mlscheduler_http_requests_total Completed HTTP requests\n# TYPE mlscheduler_http_requests_total counter\nmlscheduler_http_requests_total{method=\"GET\",route=\"/health/ready\",status=\"200\"} 8.0\nmlscheduler_http_requests_total{method=\"POST\",route=\"/internal/workers\",status=\"200\"} 2.0\nmlscheduler_http_requests_total{method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\",status=\"200\"} 44.0\nmlscheduler_http_requests_total{method=\"POST\",route=\"/internal/workers/{worker_id}/claim\",status=\"200\"} 173.0\nmlscheduler_http_requests_total{method=\"GET\",route=\"/v1/jobs\",status=\"401\"} 1.0\nmlscheduler_http_requests_total{method=\"GET\",route=\"/v1/workers\",status=\"200\"} 2.0\nmlscheduler_http_requests_total{method=\"POST\",route=\"/v1/jobs\",status=\"201\"} 8.0\nmlscheduler_http_requests_total{method=\"GET\",route=\"/v1/jobs/{job_id}\",status=\"200\"} 344.0\nmlscheduler_http_requests_total{method=\"POST\",route=\"/internal/dispatch\",status=\"200\"} 83.0\nmlscheduler_http_requests_total{method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\",status=\"200\"} 8.0\nmlscheduler_http_requests_total{method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\",status=\"200\"} 8.0\n# HELP mlscheduler_http_requests_created Completed HTTP requests\n# TYPE mlscheduler_http_requests_created gauge\nmlscheduler_http_requests_created{method=\"GET\",route=\"/health/ready\",status=\"200\"} 1.7977028389996696e+09\nmlscheduler_http_requests_created{method=\"POST\",route=\"/internal/workers\",status=\"200\"} 1.7977028407001042e+09\nmlscheduler_http_requests_created{method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\",status=\"200\"} 1.7977028407138295e+09\nmlscheduler_http_requests_created{method=\"POST\",route=\"/internal/workers/{worker_id}/claim\",status=\"200\"} 1.7977028407203994e+09\nmlscheduler_http_requests_created{method=\"GET\",route=\"/v1/jobs\",status=\"401\"} 1.7977028409018085e+09\nmlscheduler_http_requests_created{method=\"GET\",route=\"/v1/workers\",status=\"200\"} 1.7977028409059033e+09\nmlscheduler_http_requests_created{method=\"POST\",route=\"/v1/jobs\",status=\"201\"} 1.7977028409124424e+09\nmlscheduler_http_requests_created{method=\"GET\",route=\"/v1/jobs/{job_id}\",status=\"200\"} 1.7977028409457536e+09\nmlscheduler_http_requests_created{method=\"POST\",route=\"/internal/dispatch\",status=\"200\"} 1.7977028420260077e+09\nmlscheduler_http_requests_created{method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\",status=\"200\"} 1.7977028527386894e+09\nmlscheduler_http_requests_created{method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\",status=\"200\"} 1.7977028644545474e+09\n# HELP mlscheduler_http_duration_seconds ASGI request elapsed time\n# TYPE mlscheduler_http_duration_seconds histogram\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"GET\",route=\"/health/ready\"} 3.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"GET\",route=\"/health/ready\"} 6.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"GET\",route=\"/health/ready\"} 7.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"GET\",route=\"/health/ready\"} 7.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_count{method=\"GET\",route=\"/health/ready\"} 8.0\nmlscheduler_http_duration_seconds_sum{method=\"GET\",route=\"/health/ready\"} 0.10344495199996118\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"POST\",route=\"/internal/workers\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"POST\",route=\"/internal/workers\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_count{method=\"POST\",route=\"/internal/workers\"} 2.0\nmlscheduler_http_duration_seconds_sum{method=\"POST\",route=\"/internal/workers\"} 0.02496820199999661\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 3.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 9.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 35.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_count{method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 44.0\nmlscheduler_http_duration_seconds_sum{method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 0.738954358999905\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 10.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 24.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 144.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 172.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_count{method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 173.0\nmlscheduler_http_duration_seconds_sum{method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 3.1830388579999465\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_count{method=\"GET\",route=\"/v1/jobs\"} 1.0\nmlscheduler_http_duration_seconds_sum{method=\"GET\",route=\"/v1/jobs\"} 0.0009469220000255518\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_count{method=\"GET\",route=\"/v1/workers\"} 2.0\nmlscheduler_http_duration_seconds_sum{method=\"GET\",route=\"/v1/workers\"} 0.0066191579999781425\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"POST\",route=\"/v1/jobs\"} 7.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_count{method=\"POST\",route=\"/v1/jobs\"} 8.0\nmlscheduler_http_duration_seconds_sum{method=\"POST\",route=\"/v1/jobs\"} 0.030801222999997435\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 128.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 299.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 343.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 343.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_count{method=\"GET\",route=\"/v1/jobs/{job_id}\"} 344.0\nmlscheduler_http_duration_seconds_sum{method=\"GET\",route=\"/v1/jobs/{job_id}\"} 2.280997289999874\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"POST\",route=\"/internal/dispatch\"} 0.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"POST\",route=\"/internal/dispatch\"} 9.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"POST\",route=\"/internal/dispatch\"} 68.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"POST\",route=\"/internal/dispatch\"} 82.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_count{method=\"POST\",route=\"/internal/dispatch\"} 83.0\nmlscheduler_http_duration_seconds_sum{method=\"POST\",route=\"/internal/dispatch\"} 1.5637191659999985\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 0.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 3.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_count{method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 8.0\nmlscheduler_http_duration_seconds_sum{method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 0.08565455799995902\nmlscheduler_http_duration_seconds_bucket{le=\"0.005\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.01\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.025\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.05\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.1\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.25\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"0.5\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"1.0\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"2.5\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"5.0\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"10.0\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_bucket{le=\"+Inf\",method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_count{method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 8.0\nmlscheduler_http_duration_seconds_sum{method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 0.02087059699999827\n# HELP mlscheduler_http_duration_seconds_created ASGI request elapsed time\n# TYPE mlscheduler_http_duration_seconds_created gauge\nmlscheduler_http_duration_seconds_created{method=\"GET\",route=\"/health/ready\"} 1.7977028389997022e+09\nmlscheduler_http_duration_seconds_created{method=\"POST\",route=\"/internal/workers\"} 1.797702840700148e+09\nmlscheduler_http_duration_seconds_created{method=\"POST\",route=\"/internal/workers/{worker_id}/heartbeat\"} 1.7977028407138655e+09\nmlscheduler_http_duration_seconds_created{method=\"POST\",route=\"/internal/workers/{worker_id}/claim\"} 1.7977028407204332e+09\nmlscheduler_http_duration_seconds_created{method=\"GET\",route=\"/v1/jobs\"} 1.7977028409018416e+09\nmlscheduler_http_duration_seconds_created{method=\"GET\",route=\"/v1/workers\"} 1.7977028409059374e+09\nmlscheduler_http_duration_seconds_created{method=\"POST\",route=\"/v1/jobs\"} 1.7977028409124782e+09\nmlscheduler_http_duration_seconds_created{method=\"GET\",route=\"/v1/jobs/{job_id}\"} 1.7977028409457853e+09\nmlscheduler_http_duration_seconds_created{method=\"POST\",route=\"/internal/dispatch\"} 1.7977028420260441e+09\nmlscheduler_http_duration_seconds_created{method=\"POST\",route=\"/internal/workers/{worker_id}/jobs/{job_id}/complete\"} 1.7977028527387288e+09\nmlscheduler_http_duration_seconds_created{method=\"GET\",route=\"/v1/jobs/{job_id}/attempts\"} 1.7977028644545848e+09\n# HELP mlscheduler_dispatch_duration_seconds Recovery plus placement\n# TYPE mlscheduler_dispatch_duration_seconds histogram\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.005\",strategy=\"fifo\"} 1.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.01\",strategy=\"fifo\"} 17.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.025\",strategy=\"fifo\"} 76.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.05\",strategy=\"fifo\"} 82.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.075\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.1\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.25\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.5\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"0.75\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"1.0\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"2.5\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"5.0\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"7.5\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"10.0\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_bucket{le=\"+Inf\",strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_count{strategy=\"fifo\"} 83.0\nmlscheduler_dispatch_duration_seconds_sum{strategy=\"fifo\"} 1.2983701749999454\n# HELP mlscheduler_dispatch_duration_seconds_created Recovery plus placement\n# TYPE mlscheduler_dispatch_duration_seconds_created gauge\nmlscheduler_dispatch_duration_seconds_created{strategy=\"fifo\"} 1.797702842024218e+09\n# HELP mlscheduler_assignments_total Committed assignments in this process\n# TYPE mlscheduler_assignments_total counter\nmlscheduler_assignments_total{strategy=\"fifo\"} 8.0\n# HELP mlscheduler_assignments_created Committed assignments in this process\n# TYPE mlscheduler_assignments_created gauge\nmlscheduler_assignments_created{strategy=\"fifo\"} 1.7977028420242925e+09\n"
+}

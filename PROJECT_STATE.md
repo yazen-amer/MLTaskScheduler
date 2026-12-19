@@ -2,11 +2,13 @@
 
 ## Resume here
 
-Phases 1-5 are implemented and verified. STOP before Phase 6 until separately approved.
+Phases 1-6 are implemented and verified. STOP before Phase 7 until separately approved.
+The user approved Phase 6 on December 19, 2026, with inference server Phase 3.
 The user approved Phase 5 on December 15, 2026 (America/New_York), for both projects' next phases.
 Repository: https://github.com/yazen-amer/MLTaskScheduler (public when checked December 15);
 main tracks origin/main. Repository visibility was not changed by this phase.
-Phase 5 benchmarking/optimization is documented below; no Phase 6/7 work has started.
+Phase 6 source milestone 2efd429; CI/operations follow-ups 25f8af3/b67a309 and DB option fix ff66db1.
+No Phase 7 work has started. See docs/verification/phase-6.md and docs/operations.md.
 
 Read README.md, docs/reliability.md, docs/scheduling.md and docs/decisions.md. Historical execution
 and architecture documents are marked with links to superseding contracts. The user studies each
@@ -24,12 +26,16 @@ explanations; use understanding rather than elapsed study time and do not implem
    cancellation, individually terminable children, real pause/kill fault injection and lesson.
 5. Measurement: repeated policy and recovery experiments, isolated SQL/startup controls,
    batched recovery reads, optional CPU forkserver, raw results, tables/chart and learning material.
+6. Readiness: JSON request/worker logs, per-app Prometheus registry and durable-state gauges,
+   optional distinct public bearer token, streamed body limits, bounded database waits,
+   hardened containers, pinned images and independent PostgreSQL/CPU end-to-end GitHub CI.
 
 ## Current architecture
 
 - Python/FastAPI + synchronous SQLAlchemy/psycopg, PostgreSQL 17 and Alembic. No Redis: database is
   the durable authority. Internal HTTP clients need no DB credentials. Shared dev token is not auth
-  suitable for production tenants. Public API remains unauthenticated/localhost-bound by Compose.
+  suitable for production tenants. Public API defaults to unauthenticated localhost development;
+  MLS_PUBLIC_API_TOKEN optionally protects /v1/* and /metrics. Health remains public.
 - Dispatch runs recovery first. Recovery commits separately before round-robin cursor locking.
   Placement then locks cursor (RR only), accepting workers in UUID order, and feasible queued jobs.
   Priority desc/time/UUID, backfill, LIMIT 64. Assignment/reservation/attempt/cursor commit together.
@@ -100,7 +106,8 @@ Read docs/verification/phase-4.md and the two phase-4 JSON files beside it.
   stop a paused/partitioned process; current-token publication is fenced. Retry budgets can exhaust
   before successful computation. Impossible resources remain queued.
 - One DB/API control plane, all-worker locks, historical-worker scanning, unbounded retention,
-  no per-job OS isolation, no public authentication/admission limits, and mutable image tags remain.
+  no per-job OS isolation, no tenant/rate/queue admission controls and unbounded retention remain.
+  Core base/dependency images are digest-pinned; local built image tags still need source provenance.
 - Priority/backfill can starve some jobs. No aging, preemption, GPU execution or GPU simulation.
 - Existing Starlette httpx deprecation remains. Pure-torch workers log optional missing-NumPy warning.
   No phase 5 throughput/recovery-SLO claim is supported by one-off functional timing observations.
@@ -116,7 +123,7 @@ See docs/verification/phase-5.md and benchmarks/results/phase-5-summary.md for a
 measurements, provenance and limitations. Docker tests: 69 passed, existing deprecation warning.
 Recovery now batches reads while keeping worker locks; spawn remains default and forkserver is
 an opt-in CPU/Linux path used consistently by the final policy matrix. Startup cost is reported.
-Lessons and separate answers are in docs/lessons/phase-5*.md. Stop before Phase 6 pending approval.
+Lessons and separate answers are in docs/lessons/phase-5*.md. Its Phase 6 gate was approved December 19.
 Finalized December 17. All 18 policy trials completed (108/108 jobs succeeded). Recovery has two
 valid kill-to-success observations; further attempts retain a Docker engine setup error and a
 warmup timeout across a host pause. Do not present three successful recovery timings. See the
@@ -137,11 +144,21 @@ Ask the user to explain why an expired but mathematically correct result must be
 cancellation requires both database intent and process handling. Also ask why fewer SQL calls
 do not establish the same proportional improvement in end-to-end scheduler throughput.
 
-## Next gate: Phase 6
+## Phase 6 completion and next gate
 
-Only after approval: improve structured logs/observability, add useful Prometheus metrics,
-configure PostgreSQL/integration verification in GitHub Actions, review configuration/security
-and reproducible setup. Do not begin Phase 7 or invent a production-readiness claim.
+Approved December 19 and completed with 77 Linux/PostgreSQL/PyTorch tests passing in CI, 61 host tests
+passing and 13 host skips, Prometheus config/three rules validated, and GitHub CI verifying eight
+real jobs across two worker containers plus auth/metrics/reservation release. The initial CI run
+failed because non-root Ruff could not create /app/.ruff_cache; --no-cache fixed that boundary.
+Actual CI records and raw logs/stack JSON are in docs/verification/phase-6*. No production-readiness
+or performance improvement is claimed from these functional checks. Default leases remain 30s;
+CI uses 120s. Operational/security limitations and safe reproduction are in docs/operations.md.
+
+Host .venv has pre-existing filesystem ownership problems; Phase 6 uses ignored .phase6-venv
+(Python 3.13.5, no torch extra). Docker tests complete the real CPU and PostgreSQL coverage.
+
+Next, only after approval: Phase 7 correctness/scaling/SPOF audit, evidence-backed resume bullets,
+complete interview materials and mock interview. Do not silently begin that final audit phase.
 
 The Phase 5 lab is separate and cleaned up after measurements. Existing development API/DB
 were preserved; rebuild the normal Compose services before expecting Phase 5 API/worker changes

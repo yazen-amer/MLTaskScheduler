@@ -1,0 +1,1 @@
+verify	SQLite, PostgreSQL, migrations and CPU execution tests	2026-12-19T18:07:00.8519124Z 77 passed, 1 warning in 18.07s
