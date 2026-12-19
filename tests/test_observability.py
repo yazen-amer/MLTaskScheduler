@@ -12,6 +12,7 @@ from sqlalchemy.exc import OperationalError
 
 from mlscheduler.api import create_app
 from mlscheduler.config import Settings
+from mlscheduler.db import make_engine, make_session_factory
 from mlscheduler.observability import JsonFormatter, Telemetry
 
 
@@ -143,3 +144,30 @@ def test_log_formatter_and_configuration_constraints():
     for url in ("ftp://host", "http://user:secret@host", "http://host?token=secret"):
         with pytest.raises(ValidationError):
             Settings(api_url=url)
+
+
+@pytest.mark.postgres
+def test_postgres_timeouts_keep_schema_and_report_outage(postgres_engine):
+    settings = Settings(database_lock_timeout_ms=100, database_statement_timeout_ms=1000)
+    engine = make_engine(postgres_engine.url.render_as_string(hide_password=False), settings)
+    try:
+        with postgres_engine.connect() as blocker, engine.connect() as probe:
+            assert probe.exec_driver_sql("SELECT current_schema()").scalar() == (
+                blocker.exec_driver_sql("SELECT current_schema()").scalar()
+            )
+            assert probe.exec_driver_sql("SHOW lock_timeout").scalar() == "100ms"
+            blocker.exec_driver_sql("LOCK TABLE jobs IN ACCESS EXCLUSIVE MODE")
+            try:
+                with TestClient(create_app(session_factory=make_session_factory(engine))) as client:
+                    assert client.get("/health/live").status_code == 200
+                    response = client.get("/v1/jobs")
+                    assert response.status_code == 503 and response.headers["retry-after"] == "1"
+                    assert response.json() == {"detail": "Database unavailable"}
+                    assert "mlscheduler_database_up 0.0" in client.get("/metrics").text
+                    assert client.get("/health/ready").status_code == 503
+            finally:
+                blocker.rollback()
+        with TestClient(create_app(session_factory=make_session_factory(engine))) as client:
+            assert client.get("/health/ready").status_code == 200
+    finally:
+        engine.dispose()
