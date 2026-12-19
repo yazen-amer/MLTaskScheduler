@@ -10,7 +10,9 @@ jobs:
       - name: Build locked CPU test/runtime images
         run: docker compose -f compose.ci.yaml build api worker test
       - name: Lint and formatting
-        run: docker compose -f compose.ci.yaml run --rm test sh -c 'ruff check src tests scripts benchmarks && ruff format --check src tests scripts benchmarks'
+        run: docker compose -f compose.ci.yaml run --rm test sh -c 'ruff check --no-cache src tests scripts benchmarks && ruff format --no-cache --check src tests scripts benchmarks'
+      - name: Validate monitoring configuration and rules
+        run: docker run --rm --entrypoint promtool -v "${{ github.workspace }}/monitoring:/etc/prometheus:ro" prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c check config /etc/prometheus/prometheus.yml
       - name: SQLite, PostgreSQL, migrations and CPU execution tests
         run: docker compose -f compose.ci.yaml run --rm test
       - name: Start independent hardened services
