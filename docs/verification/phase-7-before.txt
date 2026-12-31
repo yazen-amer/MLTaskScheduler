@@ -1,0 +1,13 @@
+ Container mlsverify-postgres-1 Starting 
+ Container mlsverify-postgres-1 Started 
+ Container mlsverify-postgres-1 Waiting 
+ Container mlsverify-postgres-1 Healthy 
+ Container mlsverify-test-run-bc3a3dee76ee Creating 
+ Container mlsverify-test-run-bc3a3dee76ee Created 
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_recovery_handles_history_beyond_postgres_parameter_limit _________
+tests/test_recovery_batching.py:94: in test_recovery_handles_history_beyond_postgres_parameter_limit
+    raise AssertionError(
+E   AssertionError: Recovery snapshot exceeded driver bind limit: sending query and params failed: number of parameters must be between 0 and 65535
+=============================== warnings summary ===============================

@@ -81,7 +81,7 @@ The placement experiments also compared six-job workloads across two workers. Re
 
 - [Policy and recovery benchmarks (all trials)](benchmarks/results/phase-5-summary.md)
 - [End-to-end results](docs/verification/phase-4-execution.json) and [fault results](docs/verification/phase-4-faults.json)
-- [Latest CI and verification notes](docs/verification/phase-6.md)
+- [Latest CI and verification notes](docs/verification/phase-7.md)
 
 ## Where to start in the code
 
@@ -111,3 +111,8 @@ For configuration, see [execution](docs/execution.md), [scheduling](docs/schedul
 - Lease expiry under heavy load can trigger unnecessary retries. Starting PyTorch in a separate process also takes time.
 
 This is an AI-assisted learning project. The [working notes](PROJECT_STATE.md), [design decisions](docs/decisions.md), [roadmap](docs/plan.md) and [study exercises](docs/lessons/) document the incremental implementation and topics to review. The benchmark results and verification records are kept in the repository, including unsuccessful trials.
+
+The final audit found and fixed a recovery query that could fail after enough worker
+churn. The [audit](docs/audit.md) covers that bug, scaling limits and resume evidence.
+The [interview guide](docs/lessons/interview-guide.md) and
+[mock questions](docs/lessons/mock-interview.md) cover all seven phases.

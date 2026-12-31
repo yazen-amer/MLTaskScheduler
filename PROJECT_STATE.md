@@ -2,13 +2,16 @@
 
 ## Resume here
 
-Phases 1-6 are implemented and verified. STOP before Phase 7 until separately approved.
+Phases 1-7 are implemented and verified. Phase 7 was approved December 30, 2026.
+The written interview package is complete; the interactive mock/learner assessment
+is pending user answers. Do not claim the user has passed it.
 The user approved Phase 6 on December 19, 2026, with inference server Phase 3.
 The user approved Phase 5 on December 15, 2026 (America/New_York), for both projects' next phases.
 Repository: https://github.com/yazen-amer/MLTaskScheduler (public when checked December 15);
 main tracks origin/main. Repository visibility was not changed by this phase.
 Phase 6 source milestone 2efd429; CI/operations follow-ups 25f8af3/b67a309 and DB option fix ff66db1.
-No Phase 7 work has started. See docs/verification/phase-6.md and docs/operations.md.
+Phase 7 source milestone 2eece7c fixes recovery bind exhaustion under worker churn.
+CI run 52887761872 passed. See docs/verification/phase-7.md and docs/audit.md.
 
 Read README.md, docs/reliability.md, docs/scheduling.md and docs/decisions.md. Historical execution
 and architecture documents are marked with links to superseding contracts. The user studies each
@@ -29,6 +32,13 @@ explanations; use understanding rather than elapsed study time and do not implem
 6. Readiness: JSON request/worker logs, per-app Prometheus registry and durable-state gauges,
    optional distinct public bearer token, streamed body limits, bounded database waits,
    hardened containers, pinned images and independent PostgreSQL/CPU end-to-end GitHub CI.
+7. Audit/interviews: reproduced/fixed the 66,000-history-worker parameter failure,
+   reviewed ownership/security/measurement invariants, documented scaling/SPOFs,
+   wrote three supported resume bullets, complete interview prompts/answers and mock.
+
+The user's December 30 request also authorizes inference Phase 4 and one local combined
+PDF of all guides. Keep the combined PDF ignored: inference is private and this repo
+is public. Builder: docs/tools/build_study_book.py. Output: output/pdf/.
 
 ## Current architecture
 

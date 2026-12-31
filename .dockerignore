@@ -1,6 +1,9 @@
 .git
 .venv
 .phase6-venv
+.book-venv
+output
+tmp
 benchmarks/results
 .uv-cache
 .uv-python

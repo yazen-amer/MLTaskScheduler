@@ -159,3 +159,12 @@ cost from per-attempt measurements and use the same backend for every policy in 
 Windows/other library stacks/GPU execution are not validated. Import side effects, broker failure
 and resident memory remain concerns; portable spawn stays default. A reusable pool or direct
 fork from the active parent would change cancellation/state-isolation assumptions and is deferred.
+
+## Phase 7: exact recovery snapshot membership
+
+Use PostgreSQL typed UUID-array ANY expressions instead of expanding IN for recovery
+snapshots. A 66,000-retired-worker regression reproduced the old parameter limit.
+Both workers and attempt tokens use the same path. Keep SQLite IN and preserve the
+locked worker set; a broad active-job join could include newly registered owners.
+This addresses driver bind count, not history retention, scan cost or global locks.
+See docs/audit.md and docs/verification/phase-7.md.

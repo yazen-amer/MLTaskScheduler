@@ -1,5 +1,8 @@
 .venv/
 .phase6-venv/
+.book-venv/
+output/
+tmp/pdfs/
 .uv-cache/
 .uv-python/
 __pycache__/

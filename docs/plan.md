@@ -1,5 +1,9 @@
 # Seven implementation and review gates
 
+Implementation gates 1-7 are complete as of December 30, 2026. Phase 7's written
+mock is prepared; the interactive interview and learning assessment require user
+answers and remain pending. See [the audit](audit.md) and [verification](verification/phase-7.md).
+
 Each phase ends with passing relevant checks, a correctness review, documentation, genuine commits,
 a 60–90 minute lesson with separate answers, and explicit user approval before the next phase.
 The original seven-day estimate is aspirational; benchmark rigor takes precedence over the calendar.
