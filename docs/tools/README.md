@@ -1,7 +1,7 @@
 # Personal combined study book
 
 The builder reads this repository's lessons and an authorized local inference
-repository. It never fetches private content. The combined PDF and its source-hash
+repository. It never fetches remote content. The combined PDF and its source-hash
 manifest belong in ignored `output/pdf/`, not this public Git repository.
 
 From the scheduler root, install the pinned document-only dependencies into a

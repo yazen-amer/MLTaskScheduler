@@ -44,8 +44,8 @@ restart. Development volumes were not reset. The tests use the independent
   [answer outlines](../lessons/interview-answers.md) and
   [interactive mock practice sheet](../lessons/mock-interview.md).
 - Local combined PDF recipe under `docs/tools/`. It reads separately authorized
-  repository files; private inference material and the generated PDF remain in
-  ignored local output, outside this public repository.
+  repository files; the generated PDF remains in ignored local output. Both repos
+  were public when checked December 30; this session did not change visibility.
 
 No end-to-end speedup was remeasured or promised in Phase 7. Resume claims refer
 to the original recorded experiments. The fix removes a bind-count failure, not

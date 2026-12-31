@@ -1,6 +1,6 @@
 """Build a local combined study book from this repo and an authorized sibling repo.
 
-The output embeds private material: keep output/ ignored; never commit the PDF.
+The output may embed private material: keep output/ ignored; never commit the PDF.
 Usage: python docs/tools/build_study_book.py --inference ../MLInferenceServer
 """
 
@@ -535,7 +535,7 @@ def main():
         ),
         Spacer(1, 28),
         Paragraph(
-            "Personal study copy. Includes material from a private repository; keep this combined edition local.",
+            "Personal study copy. Keep this combined edition local and respect the source repositories' access settings.",
             sty["Small"],
         ),
         PageBreak(),
@@ -557,7 +557,7 @@ def main():
             sty["Body"],
         ),
         Paragraph(
-            "Blue links open another included chapter or the corresponding repository source. Private inference links require your GitHub access. For executable commands use the original source files; print wrapping may split long lines. Vector diagrams preserve the source flow but run from top to bottom.",
+            "Blue links open another included chapter or the corresponding repository source. Repository links follow their current GitHub access settings. For executable commands use the original source files; print wrapping may split long lines. Vector diagrams preserve the source flow but run from top to bottom.",
             sty["Body"],
         ),
         Paragraph("Verification limits", sty["Section"]),

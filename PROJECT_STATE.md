@@ -37,8 +37,9 @@ explanations; use understanding rather than elapsed study time and do not implem
    wrote three supported resume bullets, complete interview prompts/answers and mock.
 
 The user's December 30 request also authorizes inference Phase 4 and one local combined
-PDF of all guides. Keep the combined PDF ignored: inference is private and this repo
-is public. Builder: docs/tools/build_study_book.py. Output: output/pdf/.
+PDF of all guides. Keep the combined PDF ignored. Both repositories were public when
+checked December 30; visibility was not changed by this session. Earlier inference
+notes described it as private. Builder: docs/tools/build_study_book.py. Output: output/pdf/.
 
 ## Current architecture
 
