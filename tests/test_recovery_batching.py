@@ -1,10 +1,13 @@
 from datetime import timedelta
 from uuid import uuid4
 
-from sqlalchemy import event
+import pytest
+from sqlalchemy import event, func, insert, select
+from sqlalchemy.exc import DBAPIError
 
 from mlscheduler.clock import database_now
 from mlscheduler.cluster import claim_assignments, dispatch, register_worker
+from mlscheduler.db import make_session_factory
 from mlscheduler.models import Attempt, Job, Worker
 from mlscheduler.recovery import recover
 from mlscheduler.schemas import InferenceJob, WorkerRegistration
@@ -62,3 +65,33 @@ def test_retired_worker_with_owned_work_is_still_reconciled(factory):
         assert session.get(Attempt, token).status == "expired"
         assert session.get(Job, job.id).status == "queued"
         assert worker.reserved_cpu == worker.reserved_memory_mb == worker.reserved_jobs == 0
+
+
+@pytest.mark.postgres
+def test_recovery_handles_history_beyond_postgres_parameter_limit(postgres_engine):
+    size = 66000
+    with postgres_engine.begin() as connection:
+        connection.execute(
+            insert(Worker),
+            [
+                {
+                    "id": uuid4(),
+                    "name": "historical",
+                    "cpu": 1,
+                    "memory_mb": 64,
+                    "max_jobs": 1,
+                    "retired": True,
+                    "accepting": False,
+                }
+                for _ in range(size)
+            ],
+        )
+    factory = make_session_factory(postgres_engine)
+    with factory() as session:
+        try:
+            assert recover(session) == 0
+        except DBAPIError as error:
+            raise AssertionError(
+                f"Recovery snapshot exceeded driver bind limit: {error.orig}"
+            ) from None
+        assert session.scalar(select(func.count()).select_from(Worker)) == size

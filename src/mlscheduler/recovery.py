@@ -3,7 +3,8 @@
 from datetime import datetime, timedelta
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import Uuid, any_, cast, select
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Session
 
 from mlscheduler.clock import database_now, utc
@@ -12,6 +13,13 @@ from mlscheduler.errors import MissingJob, MissingWorker, TransitionConflict
 from mlscheduler.models import Attempt, Job, JobStatus, Worker
 
 ACTIVE = (JobStatus.ASSIGNED, JobStatus.RUNNING, JobStatus.CANCELLING)
+
+
+def snapshot_membership(session: Session, column, values):
+    """Match the locked snapshot without one PostgreSQL bind per historical ID."""
+    if session.get_bind().dialect.name == "postgresql":
+        return column == any_(cast(list(values), ARRAY(Uuid())))
+    return column.in_(values)
 
 
 def lock_worker(session: Session, worker_id: UUID) -> Worker:
@@ -88,7 +96,9 @@ def recover(session: Session, settings: Settings | None = None) -> int:
         list(
             session.scalars(
                 select(Job)
-                .where(Job.worker_id.in_(by_worker), Job.status.in_(ACTIVE))
+                .where(
+                    snapshot_membership(session, Job.worker_id, by_worker), Job.status.in_(ACTIVE)
+                )
                 .order_by(Job.id)
                 .with_for_update()
                 .execution_options(populate_existing=True)
@@ -105,7 +115,7 @@ def recover(session: Session, settings: Settings | None = None) -> int:
             attempt.token: attempt
             for attempt in session.scalars(
                 select(Attempt)
-                .where(Attempt.token.in_(tokens))
+                .where(snapshot_membership(session, Attempt.token, tokens))
                 .execution_options(populate_existing=True)
             )
         }
