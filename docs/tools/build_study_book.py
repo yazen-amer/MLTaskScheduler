@@ -187,8 +187,6 @@ class Book(BaseDocTemplate):
             self.canv.bookmarkPage(key)
             self.canv.addOutlineEntry(title, key, level=level, closed=False)
             self.notify("TOCEntry", (level, title, self.page, key))
-            if level == 0:
-                self.running = title.upper()[:85]
 
 
 def graph(code, sty):
@@ -573,10 +571,10 @@ def main():
     toc = TableOfContents()
     toc.levelStyles = [
         ParagraphStyle(
-            "TOCPart", fontName="BookBold", fontSize=10, leading=15, textColor=INK, spaceBefore=12
+            "TOCPart", fontName="BookBold", fontSize=10, leading=12, textColor=INK, spaceBefore=6
         ),
         ParagraphStyle(
-            "TOCChapter", fontName="Book", fontSize=8.5, leading=13, leftIndent=12, textColor=INK
+            "TOCChapter", fontName="Book", fontSize=8.5, leading=11, leftIndent=12, textColor=INK
         ),
     ]
     story.extend([toc, PageBreak()])
